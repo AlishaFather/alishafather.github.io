@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alisha's Home</title>
 <style>
+#home .panels { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 56rem) and (orientation: landscape) {
+  #home .panels, main.view, #arcade-page > .entries, #slime-releases {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    column-gap: clamp(1rem, 3vw, 2rem);
+  }
+  main.view { max-width: 76rem; }
+  main.view > .back, main.view > h1, #arcade-page > .entries, #slime-releases {
+    grid-column: 1 / -1;
+  }
+  main.view > .back { justify-self: start; }
+}
 :root { color-scheme: dark; font: 100% system-ui, sans-serif; color: #fff7ed; background: #151225; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
