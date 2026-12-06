@@ -24,57 +24,122 @@ section:target { outline: 2px solid var(--accent); outline-offset: 3px; }
 h2 { margin: 0 0 .7rem; font-size: 1.3rem; line-height: 1.2; }
 p { color: #e4d9ee; line-height: 1.55; margin: 0; }
 .game-series { display: grid; gap: .55rem; list-style: none; padding: 0; margin: .85rem 0 0; }
-.game-series li { padding: .65rem .75rem; background: #302647; border-radius: .55rem; font-weight: 600; }
-.game-series summary { cursor: pointer; }
-.game-series summary:focus-visible { outline: 2px solid #82dfce; outline-offset: 4px; }
 .game-releases { display: grid; gap: .8rem; list-style: none; padding: 0; margin: .8rem 0 0; }
-.game-series .game-release { display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 1fr); align-items: start; gap: .55rem; padding: .7rem 0 0; border-top: 1px solid #79688f; border-radius: 0; }
+.game-release { display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 1fr); align-items: start; gap: .55rem; padding: .7rem 0 0; border-top: 1px solid #79688f; border-radius: 0; }
 .game-preview { display: grid; place-items: center; min-height: 2.5rem; aspect-ratio: 16 / 10; border: 1px dashed #a590bb; border-radius: .4rem; background: #211a35; color: #e4d9ee; font-size: .65rem; text-align: center; overflow-wrap: anywhere; }
 .game-release h3 { margin: 0 0 .25rem; font-size: .875rem; line-height: 1.2; }
 .game-release p { font-size: .75rem; font-weight: 400; }
+.game-card { padding: .55rem; background: #302647; border-radius: .55rem; }
+.game-card-heading { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: center; gap: .55rem; }
+.game-card-heading:has(.game-toggle) { grid-template-columns: 2rem 1.5rem minmax(0, 1fr); }
+.game-card-heading a { font-weight: 600; grid-column: -2; }
+.game-thumb { width: 2rem; height: 2rem; border: 1px dashed #a590bb; border-radius: .35rem; background: #211a35; }
+.game-toggle { grid-area: 1 / 2; border: 0; border-radius: .3rem; padding: 0; min-height: 1.7rem; color: inherit; background: transparent; cursor: pointer; }
+.game-toggle:hover, .game-toggle:focus-visible { background: #57456f; }
+.game-toggle::before { content: '▸'; }
+.game-toggle[aria-expanded="true"]::before { content: '▾'; }
+.game-releases[hidden] { display: none; }
+.series-page { display: none; max-width: 55rem; }
+.series-page:target { display: block; }
+.series-page:target ~ .home-page { display: none; }
+.series-page h1 { font-size: clamp(2.5rem, 8vw, 5.5rem); }
+.series-page .game-release { grid-template-columns: minmax(4rem, 32%) minmax(0, 1fr); gap: clamp(.75rem, 4vw, 1.6rem); }
+.series-page .game-release h3 { font-size: clamp(1rem, 3vw, 1.4rem); }
+.series-page .game-release p { font-size: .95rem; }
+.arcade-back { display: inline-block; margin-bottom: 1.5rem; }
 </style>
 </head>
 <body>
-<main>  
-<h1>Alisha's <span>Home</span></h1>  
-<nav aria-label="Sections">    
-<a href="#about">About me</a>    
-<a href="#art">My Art Portfolio</a>    
-<a href="#arcade">My Arcade</a>    
-<a href="#contact">Contact me</a>  
-</nav>  
-<div class="sections">    
-<section id="about"><h2>About Alisha</h2><p>Introduction coming soon.</p></section>    
-<section id="art"><h2>Alisha's Art Portfolio</h2><p>Drawings coming soon.</p></section>    
-<section id="arcade">      
-<h2>Alisha's Arcade</h2>      
-<ul class="game-series" role="list">        
-<li>
-          <details open>
-            <summary>Slime slayer</summary>
-            <ol class="game-releases" role="list">
-            <li class="game-release">
-              <div class="game-preview">Screenshot</div>
-              <div><h3>Slime slayer 1.0</h3><p>Description coming soon.</p></div>
-            </li>
-            <li class="game-release">
-              <div class="game-preview">Screenshot</div>
-              <div><h3>Slime slayer 1.1</h3><p>Description coming soon.</p></div>
-            </li>
-            <li class="game-release">
-              <div class="game-preview">Screenshot</div>
-              <div><h3>Slime slayer 1.2</h3><p>Description coming soon.</p></div>
-            </li>
-            </ol>
-          </details>
-        </li>        
-<li>Save Our Planet</li>        
-<li>Ride together</li>        
-<li>Summer World</li>      
-</ul>    
-</section>    
-<section id="contact"><h2>Contact Alisha</h2><p>Contact details will be added here.</p></section>  
-</div>
+<main class="series-page" id="slime-slayer" aria-labelledby="slime-slayer-title" tabindex="-1">
+  <a class="arcade-back" href="#arcade">Back to My Arcade</a>
+  <h1 id="slime-slayer-title">Slime slayer</h1>
+  <ol class="game-releases" id="slime-releases" role="list">
+    <li class="game-release">
+      <div class="game-preview">Screenshot</div>
+      <div><h3>Slime slayer 1.0</h3><p>Description coming soon.</p></div>
+    </li>
+    <li class="game-release">
+      <div class="game-preview">Screenshot</div>
+      <div><h3>Slime slayer 1.1</h3><p>Description coming soon.</p></div>
+    </li>
+    <li class="game-release">
+      <div class="game-preview">Screenshot</div>
+      <div><h3>Slime slayer 1.2</h3><p>Description coming soon.</p></div>
+    </li>
+  </ol>
 </main>
+<main class="series-page" id="save-our-planet" aria-labelledby="save-our-planet-title" tabindex="-1">
+  <a class="arcade-back" href="#arcade">Back to My Arcade</a>
+  <h1 id="save-our-planet-title">Save Our Planet</h1>
+  <p>Games coming soon.</p>
+</main>
+<main class="series-page" id="ride-together" aria-labelledby="ride-together-title" tabindex="-1">
+  <a class="arcade-back" href="#arcade">Back to My Arcade</a>
+  <h1 id="ride-together-title">Ride together</h1>
+  <p>Games coming soon.</p>
+</main>
+<main class="series-page" id="summer-world" aria-labelledby="summer-world-title" tabindex="-1">
+  <a class="arcade-back" href="#arcade">Back to My Arcade</a>
+  <h1 id="summer-world-title">Summer World</h1>
+  <p>Games coming soon.</p>
+</main>
+<main class="home-page">
+<h1>Alisha's <span>Home</span></h1>
+<nav aria-label="Sections">
+<a href="#about">About me</a>
+<a href="#art">My Art Portfolio</a>
+<a href="#arcade">My Arcade</a>
+<a href="#contact">Contact me</a>
+</nav>
+<div class="sections">
+<section id="about"><h2>About Alisha</h2><p>Introduction coming soon.</p></section>
+<section id="art"><h2>Alisha's Art Portfolio</h2><p>Drawings coming soon.</p></section>
+    <section id="arcade">
+      <h2>Alisha's Arcade</h2>
+      <ul class="game-series" role="list">
+        <li class="game-card">
+          <div class="game-card-heading">
+            <span class="game-thumb" aria-hidden="true"></span>
+            <a href="#slime-slayer">Slime slayer</a>
+            <button class="game-toggle" type="button" aria-label="Slime slayer versions" aria-expanded="false" aria-controls="slime-home-releases"></button>
+          </div>
+          <ol id="slime-home-releases" class="game-releases" role="list" hidden></ol>
+        </li>
+        <li class="game-card">
+          <div class="game-card-heading">
+            <span class="game-thumb" aria-hidden="true"></span>
+            <a href="#save-our-planet">Save Our Planet</a>
+          </div>
+        </li>
+        <li class="game-card">
+          <div class="game-card-heading">
+            <span class="game-thumb" aria-hidden="true"></span>
+            <a href="#ride-together">Ride together</a>
+          </div>
+        </li>
+        <li class="game-card">
+          <div class="game-card-heading">
+            <span class="game-thumb" aria-hidden="true"></span>
+            <a href="#summer-world">Summer World</a>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section id="contact"><h2>Contact Alisha</h2><p>Contact details will be added here.</p></section>
+  </div>
+</main>
+<script>
+const toggle = document.querySelector('.game-toggle');
+const homeReleases = document.getElementById('slime-home-releases');
+const seriesReleases = document.getElementById('slime-releases');
+for (const release of seriesReleases.children) {
+  homeReleases.append(release.cloneNode(true));
+}
+toggle.addEventListener('click', () => {
+  const expanded = homeReleases.hidden;
+  homeReleases.hidden = !expanded;
+  toggle.setAttribute('aria-expanded', String(expanded));
+});
+</script>
 </body>
 </html>
