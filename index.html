@@ -36,8 +36,8 @@ nav { display: flex; flex-wrap: wrap; gap: .6rem 1.3rem; margin-bottom: 2rem; }
 .panel:nth-child(1) { border-top-color: #f8accc; }
 .panel:nth-child(3) { border-top-color: #82dfce; }
 .panel:nth-child(4) { border-top-color: #ffc993; }
-.panel h2 { position: absolute; top: 1.05rem; left: 2.55rem; right: .65rem; font-size: 1.1rem; }
-.panel summary { width: 1.3rem; height: 2.7rem; cursor: pointer; }
+.panel > h2 { position: absolute; top: 1.05rem; left: 2.55rem; right: .65rem; font-size: clamp(1.4rem, 2.5vw, 1.7rem); }
+.panel summary { width: 1.3rem; height: 3.8rem; cursor: pointer; }
 .panel-content { padding-top: .25rem; }
 .entries { list-style: none; display: grid; gap: .5rem; padding: 0; margin: 0; }
 .entries li { position: relative; background: #302647; border-radius: .5rem; padding: .55rem .65rem; }
@@ -56,11 +56,10 @@ nav { display: flex; flex-wrap: wrap; gap: .6rem 1.3rem; margin-bottom: 2rem; }
 <h1 tabindex="-1">Alisha's <span>Home</span></h1>
 <nav aria-label="Sections"><a href="#about">About me</a><a href="#art">My Art Portfolio</a><a href="#arcade">My Arcade</a><a href="#contact">Contact me</a></nav>
 <div class="panels">
-<section class="panel" id="about"><details open><summary aria-label="Show or hide About Alisha"></summary><div class="panel-content"><ul class="entries" role="list"><li><a  href="#resume"><span>Resume</span></a></li>
-<li><a  href="#english"><span>English Certification</span></a></li>
-<li><a  href="#math"><span>Math Awards</span></a></li>
-<li><a  href="#drawing-awards"><span>Drawing Awards</span></a></li>
-<li><a  href="#coding-awards"><span>Coding &amp; Game Design Awards</span></a></li></ul></div></details><h2><a href="#about-page">About Alisha</a></h2></section>
+<section class="panel" id="about"><details open><summary aria-label="Show or hide About Alisha"></summary><div class="panel-content"><ul class="entries" role="list"><li><a class="thumb-link" href="#english"><span class="thumb" aria-hidden="true"></span><span>English Certification</span></a></li>
+<li><a class="thumb-link" href="#math"><span class="thumb" aria-hidden="true"></span><span>Math Awards</span></a></li>
+<li><a class="thumb-link" href="#drawing-awards"><span class="thumb" aria-hidden="true"></span><span>Drawing Awards</span></a></li>
+<li><a class="thumb-link" href="#coding-awards"><span class="thumb" aria-hidden="true"></span><span>Coding &amp; Game Design Awards</span></a></li></ul></div></details><h2><a href="#about-page">About Alisha</a></h2></section>
 <section class="panel" id="art"><details open><summary aria-label="Show or hide Alisha’s Art Portfolio"></summary><div class="panel-content"><ul class="entries" role="list"><li><a class="thumb-link" href="#drawing-1"><span class="thumb" aria-hidden="true"></span><span>Drawing #1</span></a></li>
 <li><a class="thumb-link" href="#drawing-2"><span class="thumb" aria-hidden="true"></span><span>Drawing #2</span></a></li>
 <li><a class="thumb-link" href="#drawing-3"><span class="thumb" aria-hidden="true"></span><span>Drawing #3</span></a></li>
