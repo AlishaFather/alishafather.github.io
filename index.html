@@ -104,6 +104,7 @@ a:hover, a:focus-visible { color: #f8accc; }
   #home .panel > h2 { font-size: clamp(1.6rem, 2vw, 2.2rem); }
 }
 .art-empty { grid-column: 1 / -1; }
+.topic-page > .topic-content { grid-column: 1 / -1; }
 </style>
 </head>
 <body>
@@ -129,10 +130,10 @@ a:hover, a:focus-visible { color: #f8accc; }
 </div>
 </main>
 <main class="view" id="about-page" hidden><a class="back" href="#home">Back to Alisha’s Home</a><h1 tabindex="-1">About Alisha</h1><section class="about-intro" aria-labelledby="about-intro-title"><h2 id="about-intro-title">Introduction</h2><p>Introduction coming soon.</p></section>
-<article class="media-row" id="english" tabindex="-1"><div class="media-placeholder">Certificate</div><div><h2>English Certification</h2><p>Details coming soon.</p></div></article>
-<article class="media-row" id="math" tabindex="-1"><div class="media-placeholder">Award</div><div><h2>Math Awards</h2><p>Details coming soon.</p></div></article>
-<article class="media-row" id="drawing-awards" tabindex="-1"><div class="media-placeholder">Award</div><div><h2>Drawing Awards</h2><p>Details coming soon.</p></div></article>
-<article class="media-row" id="coding-awards" tabindex="-1"><div class="media-placeholder">Award</div><div><h2>Coding &amp; Game Design Awards</h2><p>Details coming soon.</p></div></article></main>
+<article class="media-row"><div class="media-placeholder">Certificate</div><div><h2><a href="#english">English Certification</a></h2><p>Details coming soon.</p></div></article>
+<article class="media-row"><div class="media-placeholder">Award</div><div><h2><a href="#math">Math Awards</a></h2><p>Details coming soon.</p></div></article>
+<article class="media-row"><div class="media-placeholder">Award</div><div><h2><a href="#drawing-awards">Drawing Awards</a></h2><p>Details coming soon.</p></div></article>
+<article class="media-row"><div class="media-placeholder">Award</div><div><h2><a href="#coding-awards">Coding &amp; Game Design Awards</a></h2><p>Details coming soon.</p></div></article></main>
 <main class="view" id="art-page" hidden><a class="back" href="#home">Back to Alisha’s Home</a><h1 tabindex="-1">Alisha’s Art Portfolio</h1>
   <ul class="series-cards" role="list">
     <li>
@@ -219,9 +220,9 @@ a:hover, a:focus-visible { color: #f8accc; }
       </div>
     </li>
   </ul></main>
-<main class="view" id="contact-page" hidden><a class="back" href="#home">Back to Alisha’s Home</a><h1 tabindex="-1">Contact Alisha</h1><section class="contact-section" id="contact-email" tabindex="-1"><h2>Email</h2><p>Contact email coming soon.</p></section>
-<section class="contact-section" id="recruitment" tabindex="-1"><h2>Team Recruitment</h2><p>Competition team openings will be posted here.</p></section>
-<section class="contact-section" id="devlog" tabindex="-1"><h2>Devlog</h2><p>Development videos coming soon.</p></section></main>
+<main class="view" id="contact-page" hidden><a class="back" href="#home">Back to Alisha’s Home</a><h1 tabindex="-1">Contact Alisha</h1><section class="contact-section"><h2><a href="#contact-email">Email</a></h2><p>Contact email coming soon.</p></section>
+<section class="contact-section"><h2><a href="#recruitment">Team Recruitment</a></h2><p>Competition team openings will be posted here.</p></section>
+<section class="contact-section"><h2><a href="#devlog">Devlog</a></h2><p>Development videos coming soon.</p></section></main>
 <main class="view" id="slime-slayer" hidden><a class="back" href="#arcade-page">Back to My Arcade</a><h1 tabindex="-1">Slime Slayer</h1><section class="release-feature" aria-labelledby="slime-latest-title">
   <h2 id="slime-latest-title">Latest Version</h2>
   <article class="media-row release-row" id="slime-release-2" tabindex="-1">
@@ -265,6 +266,41 @@ a:hover, a:focus-visible { color: #f8accc; }
 <section class="release-history" id="summer-world-history" tabindex="-1">
   <h2>Version History</h2><p>No earlier versions have been added yet.</p>
 </section></main>
+<main class="view topic-page" id="english" hidden>
+  <a class="back" href="#about-page">Back to About Alisha</a>
+  <h1 tabindex="-1">English Certification</h1>
+  <div class="media-row topic-content"><div class="media-placeholder">Certificate</div><p>English certificates will be added here.</p></div>
+</main>
+<main class="view topic-page" id="math" hidden>
+  <a class="back" href="#about-page">Back to About Alisha</a>
+  <h1 tabindex="-1">Math Awards</h1>
+  <div class="media-row topic-content"><div class="media-placeholder">Award</div><p>Math awards will be added here.</p></div>
+</main>
+<main class="view topic-page" id="drawing-awards" hidden>
+  <a class="back" href="#about-page">Back to About Alisha</a>
+  <h1 tabindex="-1">Drawing Awards</h1>
+  <div class="media-row topic-content"><div class="media-placeholder">Award</div><p>Drawing awards will be added here.</p></div>
+</main>
+<main class="view topic-page" id="coding-awards" hidden>
+  <a class="back" href="#about-page">Back to About Alisha</a>
+  <h1 tabindex="-1">Coding &amp; Game Design Awards</h1>
+  <div class="media-row topic-content"><div class="media-placeholder">Award</div><p>Coding and game design awards will be added here.</p></div>
+</main>
+<main class="view topic-page" id="contact-email" hidden>
+  <a class="back" href="#contact-page">Back to Contact Alisha</a>
+  <h1 tabindex="-1">Email</h1>
+  <div class="contact-section topic-content"><p>Contact email coming soon.</p></div>
+</main>
+<main class="view topic-page" id="recruitment" hidden>
+  <a class="back" href="#contact-page">Back to Contact Alisha</a>
+  <h1 tabindex="-1">Team Recruitment</h1>
+  <div class="contact-section topic-content"><p>Competition team openings will be posted here.</p></div>
+</main>
+<main class="view topic-page" id="devlog" hidden>
+  <a class="back" href="#contact-page">Back to Contact Alisha</a>
+  <h1 tabindex="-1">Devlog</h1>
+  <div class="contact-section topic-content"><p>Development videos coming soon.</p></div>
+</main>
 <script>
 const views = [...document.querySelectorAll('main')];
 const home = document.getElementById('home');
