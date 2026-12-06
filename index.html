@@ -49,6 +49,7 @@ nav { display: flex; flex-wrap: wrap; gap: .6rem 1.3rem; margin-bottom: 2rem; }
 .media-row { display: grid; grid-template-columns: minmax(4rem, 42%) minmax(0, 1fr); gap: clamp(.8rem, 4vw, 2rem); align-items: start; padding: 1.3rem 0; border-top: 1px solid #79688f; scroll-margin-top: 1rem; }
 .media-placeholder { display: grid; place-items: center; aspect-ratio: 16 / 10; min-height: 2rem; border: 1px dashed #a590bb; border-radius: .65rem; background: #211a35; color: #e4d9ee; font-size: .85rem; text-align: center; overflow-wrap: anywhere; }
 .contact-section { padding: 1.2rem 0; border-top: 1px solid #79688f; }
+.about-intro { grid-column: 1 / -1; margin-bottom: 1.5rem; padding: clamp(1rem, 4vw, 1.75rem); border: 1px solid #79688f; border-radius: .85rem; background: #211a35; }
 </style>
 </head>
 <body>
@@ -74,7 +75,7 @@ nav { display: flex; flex-wrap: wrap; gap: .6rem 1.3rem; margin-bottom: 2rem; }
 <li aria-hidden="true"><span class="thumb" style="display: block"></span></li></ul></div></details><h2><a href="#contact-page">Contact Alisha</a></h2></section>
 </div>
 </main>
-<main class="view" id="about-page" hidden><a class="back" href="#home">Back to Alisha’s Home</a><h1 tabindex="-1">About Alisha</h1><article class="media-row" id="resume" tabindex="-1"><div class="media-placeholder">Resume</div><div><h2>Resume</h2><p>Details coming soon.</p></div></article>
+<main class="view" id="about-page" hidden><a class="back" href="#home">Back to Alisha’s Home</a><h1 tabindex="-1">About Alisha</h1><section class="about-intro" aria-labelledby="about-intro-title"><h2 id="about-intro-title">Introduction</h2><p>Introduction coming soon.</p></section>
 <article class="media-row" id="english" tabindex="-1"><div class="media-placeholder">Certificate</div><div><h2>English Certification</h2><p>Details coming soon.</p></div></article>
 <article class="media-row" id="math" tabindex="-1"><div class="media-placeholder">Award</div><div><h2>Math Awards</h2><p>Details coming soon.</p></div></article>
 <article class="media-row" id="drawing-awards" tabindex="-1"><div class="media-placeholder">Award</div><div><h2>Drawing Awards</h2><p>Details coming soon.</p></div></article>
