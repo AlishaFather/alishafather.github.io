@@ -3,15 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alisha's Arcade</title>
+<title>Alisha's Home</title>
 <style>
 :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #151225; color: #fff7ed; }
-body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: radial-gradient(ellipse at 20% 0%, #4a2772, transparent 60%), radial-gradient(ellipse at 95% 100%, #174951, transparent 50%); }
-main { width: min(38rem, calc(100% - 6rem)); padding: clamp(1.5rem, 6vw, 4rem); border: 1px solid #9a80b3; border-radius: 2rem; background: #1f1832; }
-h1 { font-size: clamp(2.5rem, 8vw, 5rem); line-height: .95; letter-spacing: -.06em; margin: 0 0 1.25rem; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100svh; background: radial-gradient(ellipse at 12% 0%, #4a2772, transparent 60%), radial-gradient(ellipse at 95% 100%, #174951, transparent 55%); }
+main { max-width: 76rem; margin: 0 auto; padding: clamp(2rem, 8vw, 7rem) clamp(1rem, 5vw, 4rem); }
+h1 { font-size: clamp(3.4rem, 10vw, 7.5rem); line-height: .95; letter-spacing: -.07em; margin: 0 0 2rem; }
 h1 span { color: #f8accc; }
-p { color: #e4d9ee; line-height: 1.6; margin: 0; }
+nav { display: flex; flex-wrap: wrap; gap: .6rem 1.3rem; margin-bottom: 2.75rem; }
+a { color: #fff7ed; text-underline-offset: .25em; }
+a:hover, a:focus-visible { color: #f8accc; }
+.sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
+section { background: #211a35; border: 1px solid #79688f; border-top: 4px solid var(--accent); border-radius: 1.1rem; min-height: 12rem; padding: 1.35rem; scroll-margin-top: 1rem; }
+section:nth-child(1) { --accent: #f8accc; }
+section:nth-child(2) { --accent: #c6a7ff; }
+section:nth-child(3) { --accent: #82dfce; }
+section:nth-child(4) { --accent: #ffc993; }
+section:target { outline: 2px solid var(--accent); outline-offset: 3px; }
+h2 { margin: 0 0 .7rem; font-size: 1.3rem; line-height: 1.2; }
+p { color: #e4d9ee; line-height: 1.55; margin: 0; }
 </style>
 </head>
-<body><main><h1>Alisha's <span>Arcade</span></h1><p>Games coming soon.</p></main></body>
+<body>
+<main>
+  <h1>Alisha's <span>Home</span></h1>
+  <nav aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#art">Art Portfolio</a>
+    <a href="#arcade">Arcade</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="sections">
+    <section id="about"><h2>About Alisha</h2><p>Introduction coming soon.</p></section>
+    <section id="art"><h2>Alisha's Art Portfolio</h2><p>Drawings coming soon.</p></section>
+    <section id="arcade"><h2>Alisha's Arcade</h2><p>Games coming soon.</p></section>
+    <section id="contact"><h2>Contact Alisha</h2><p>Contact details will be added here.</p></section>
+  </div>
+</main>
+</body>
 </html>
