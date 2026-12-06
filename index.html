@@ -66,7 +66,10 @@ a:hover, a:focus-visible { color: #f8accc; }
   .series-cards li { grid-template-columns: minmax(0, 1fr); }
 }
 #slime-slayer { max-width: 72rem; }
-.release-actions { display: flex; align-items: center; gap: .75rem 1rem; flex-wrap: wrap; margin-top: 1rem; }
+.release-actions { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.release-actions a { justify-content: center; text-align: center; font-size: clamp(.85rem, 1.2vw, 1.05rem); }
+.release-secondary { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .5rem .65rem; border: 1px solid #79688f; border-radius: .55rem; font-weight: 600; text-decoration: none; }
+.series-cards li { row-gap: .85rem; }
 .release-primary { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .6rem .85rem; border-radius: .55rem; background: #82dfce; color: #151225; font-weight: 700; text-decoration: none; }
 .release-primary:hover, .release-primary:focus-visible { background: #b2f1e6; color: #151225; }
 .release-feature, .release-history { grid-column: 1 / -1; scroll-margin-top: 1rem; }
@@ -81,12 +84,20 @@ a:hover, a:focus-visible { color: #f8accc; }
   .release-row.media-row, .release-feature .release-row { grid-template-columns: minmax(0, 1fr); }
 }
 #home { max-width: 106rem; padding-inline: clamp(1rem, 3.5vw, 4rem); }
-#home > h1 { margin-bottom: clamp(2rem, 4vw, 4rem); }
+#home > h1 { margin-bottom: clamp(1rem, 2vw, 1.6rem); font-size: clamp(2.5rem, 5vw, 4.9rem); }
 #home .panels { row-gap: 1.75rem; }
 #home .entries .thumb-link { grid-template-columns: 3rem minmax(0, 1fr); gap: .85rem; font-size: clamp(1.05rem, 1.3vw, 1.3rem); line-height: 1.25; overflow-wrap: anywhere; }
 #home .thumb { width: 3rem; height: 3rem; border-radius: .5rem; }
 @media (min-width: 56rem) and (orientation: landscape) {
-  #home .panels { row-gap: clamp(3.5rem, 5.5vw, 6.5rem); column-gap: clamp(2rem, 3vw, 3.75rem); }
+  #home, #about-page, #art-page, #arcade-page, #contact-page { max-width: 106rem; padding: clamp(1rem, 3vh, 2rem) clamp(1rem, 3.5vw, 4rem); }
+  #about-page, #art-page, #arcade-page, #contact-page { column-gap: clamp(2rem, 3vw, 3.75rem); }
+  #about-page > h1, #art-page > h1, #arcade-page > h1, #contact-page > h1 { font-size: clamp(2.5rem, 5vw, 4.9rem); margin-bottom: 1.25rem; }
+  #home .panels { row-gap: clamp(1rem, 2.6vh, 1.8rem); column-gap: clamp(2rem, 3vw, 3.75rem); }
+  #home .panel { padding: .7rem .85rem; }
+  #home .panel summary { height: 2.75rem; }
+  #home .panel > h2 { top: .8rem; }
+  #home .entries { gap: .35rem; }
+  #home .entries li { padding-block: .3rem; }
   #home .panel > h2 { font-size: clamp(1.6rem, 2vw, 2.2rem); }
 }
 </style>
@@ -109,7 +120,7 @@ a:hover, a:focus-visible { color: #f8accc; }
 </ul></div></details><h2><a href="#art-page">Alisha’s Art Portfolio</a></h2></section>
 <section class="panel" id="contact"><details open><summary aria-label="Show or hide Contact Alisha"></summary><div class="panel-content"><ul class="entries" role="list"><li><a class="thumb-link" href="#contact-email"><span class="thumb" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g stroke="#fff"><rect x="5" y="8" width="22" height="16" rx="2"/><path d="m6 10 10 7 10-7"/></g></svg></span><span>Email</span></a></li>
 <li><a class="thumb-link" href="#recruitment"><span class="thumb" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g stroke="#fff"><circle cx="10.5" cy="10" r="3.2"/><circle cx="21.5" cy="10" r="3.2"/><path d="M4.6 24v-2.8a5.9 5.9 0 0 1 11.8 0V24m1.6-7.6a5.9 5.9 0 0 1 9.4 4.8V24"/></g></svg></span><span>Team Recruitment</span></a></li>
-<li><a class="thumb-link" href="#private-message"><span class="thumb" aria-hidden="true"></span><span>Private Messages</span></a></li>
+<li><a class="thumb-link" href="#devlog"><span class="thumb" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="8" width="22" height="16" rx="3"/><path d="m14 12 6 4-6 4Z"/></svg></span><span>Devlog</span></a></li>
 </ul></div></details><h2><a href="#contact-page">Contact Alisha</a></h2></section>
 </div>
 </main>
@@ -128,10 +139,10 @@ a:hover, a:focus-visible { color: #f8accc; }
       <div class="series-copy">
         <h2><a href="#slime-slayer">Slime Slayer Series</a></h2>
         <p>Series description coming soon.</p>
-        <div class="release-actions">
-          <a class="release-primary" href="#slime-release-2">Latest version · 1.2</a>
-          <a href="#slime-history">Version history</a>
-        </div>
+      </div>
+      <div class="release-actions">
+        <a class="release-primary" href="#slime-release-2">Latest version · 1.2</a>
+        <a class="release-secondary" href="#slime-history">Version history</a>
       </div>
     </li>
     <li>
@@ -140,12 +151,20 @@ a:hover, a:focus-visible { color: #f8accc; }
         <h2><a href="#recover-earth">Recover Earth Series</a></h2>
         <p>Series description coming soon.</p>
       </div>
+      <div class="release-actions">
+        <a class="release-primary" href="#recover-earth-latest">Latest version</a>
+        <a class="release-secondary" href="#recover-earth-history">Version history</a>
+      </div>
     </li>
     <li>
       <a class="series-cover media-placeholder" href="#ride-together" aria-label="Open Ride Together Series">Cover image coming soon</a>
       <div class="series-copy">
         <h2><a href="#ride-together">Ride Together Series</a></h2>
         <p>Series description coming soon.</p>
+      </div>
+      <div class="release-actions">
+        <a class="release-primary" href="#ride-together-latest">Latest version</a>
+        <a class="release-secondary" href="#ride-together-history">Version history</a>
       </div>
     </li>
     <li>
@@ -154,11 +173,15 @@ a:hover, a:focus-visible { color: #f8accc; }
         <h2><a href="#summer-world">Summer World Series</a></h2>
         <p>Series description coming soon.</p>
       </div>
+      <div class="release-actions">
+        <a class="release-primary" href="#summer-world-latest">Latest version</a>
+        <a class="release-secondary" href="#summer-world-history">Version history</a>
+      </div>
     </li>
   </ul></main>
 <main class="view" id="contact-page" hidden><a class="back" href="#home">Back to Alisha’s Home</a><h1 tabindex="-1">Contact Alisha</h1><section class="contact-section" id="contact-email" tabindex="-1"><h2>Email</h2><p>Contact email coming soon.</p></section>
 <section class="contact-section" id="recruitment" tabindex="-1"><h2>Team Recruitment</h2><p>Competition team openings will be posted here.</p></section>
-<section class="contact-section" id="private-message" tabindex="-1"><h2>Private Messages</h2><p>Private messages are currently unavailable.</p></section></main>
+<section class="contact-section" id="devlog" tabindex="-1"><h2>Devlog</h2><p>Development videos coming soon.</p></section></main>
 <main class="view" id="slime-slayer" hidden><a class="back" href="#arcade-page">Back to My Arcade</a><h1 tabindex="-1">Slime Slayer</h1><section class="release-feature" aria-labelledby="slime-latest-title">
   <h2 id="slime-latest-title">Latest Version</h2>
   <article class="media-row release-row" id="slime-release-2" tabindex="-1">
@@ -181,9 +204,27 @@ a:hover, a:focus-visible { color: #f8accc; }
     <div><h3>Slime Slayer 1.0</h3><div class="release-description"><p>Version description coming soon.</p></div></div>
   </article>
 </section></main>
-<main class="view" id="recover-earth" hidden><a class="back" href="#arcade-page">Back to My Arcade</a><h1 tabindex="-1">Recover Earth</h1><p class="release-status">No versions are available yet.</p></main>
-<main class="view" id="ride-together" hidden><a class="back" href="#arcade-page">Back to My Arcade</a><h1 tabindex="-1">Ride Together</h1><p class="release-status">No versions are available yet.</p></main>
-<main class="view" id="summer-world" hidden><a class="back" href="#arcade-page">Back to My Arcade</a><h1 tabindex="-1">Summer World</h1><p class="release-status">No versions are available yet.</p></main>
+<main class="view" id="recover-earth" hidden><a class="back" href="#arcade-page">Back to My Arcade</a><h1 tabindex="-1">Recover Earth</h1>
+<section class="release-feature" id="recover-earth-latest" tabindex="-1">
+  <h2>Latest Version</h2><p>No playable build is available yet.</p>
+</section>
+<section class="release-history" id="recover-earth-history" tabindex="-1">
+  <h2>Version History</h2><p>No earlier versions have been added yet.</p>
+</section></main>
+<main class="view" id="ride-together" hidden><a class="back" href="#arcade-page">Back to My Arcade</a><h1 tabindex="-1">Ride Together</h1>
+<section class="release-feature" id="ride-together-latest" tabindex="-1">
+  <h2>Latest Version</h2><p>No playable build is available yet.</p>
+</section>
+<section class="release-history" id="ride-together-history" tabindex="-1">
+  <h2>Version History</h2><p>No earlier versions have been added yet.</p>
+</section></main>
+<main class="view" id="summer-world" hidden><a class="back" href="#arcade-page">Back to My Arcade</a><h1 tabindex="-1">Summer World</h1>
+<section class="release-feature" id="summer-world-latest" tabindex="-1">
+  <h2>Latest Version</h2><p>No playable build is available yet.</p>
+</section>
+<section class="release-history" id="summer-world-history" tabindex="-1">
+  <h2>Version History</h2><p>No earlier versions have been added yet.</p>
+</section></main>
 <script>
 const views = [...document.querySelectorAll('main')];
 const home = document.getElementById('home');
