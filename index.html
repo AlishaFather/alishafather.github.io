@@ -7,14 +7,14 @@
 <style>
 #home .panels { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 56rem) and (orientation: landscape) {
-  #home .panels, main.view, #slime-releases {
+  #home .panels, main.view {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
     column-gap: clamp(1rem, 3vw, 2rem);
   }
   main.view { max-width: 76rem; }
-  main.view > .back, main.view > h1, #slime-releases {
+  main.view > .back, main.view > h1 {
     grid-column: 1 / -1;
   }
   main.view > .back { justify-self: start; }
@@ -58,8 +58,28 @@ nav { display: flex; flex-wrap: wrap; gap: .6rem 1.3rem; margin-bottom: 2rem; }
 .series-cover:hover, .series-cover:focus-visible { border-color: #f8accc; }
 .series-copy h2 { font-size: clamp(1.55rem, 4vw, 3rem); margin: 0 0 .8rem; }
 .series-copy h2 a { text-decoration: none; }
+@media (min-width: 56rem) and (orientation: landscape) {
+  .series-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .series-cards li { gap: clamp(.9rem, 2vw, 1.75rem); }
+  .series-copy h2 { font-size: clamp(1.5rem, 2.5vw, 2.4rem); }
+}
 @media (max-width: 38rem) {
   .series-cards li { grid-template-columns: minmax(0, 1fr); }
+}
+#slime-slayer { max-width: 72rem; }
+.release-actions { display: flex; align-items: center; gap: .75rem 1rem; flex-wrap: wrap; margin-top: 1rem; }
+.release-primary { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .6rem .85rem; border-radius: .55rem; background: #82dfce; color: #151225; font-weight: 700; text-decoration: none; }
+.release-primary:hover, .release-primary:focus-visible { background: #b2f1e6; color: #151225; }
+.release-feature, .release-history { grid-column: 1 / -1; scroll-margin-top: 1rem; }
+.release-feature { background: #211a35; border: 1px solid #82dfce; border-radius: 1rem; padding: clamp(1rem, 4vw, 2rem); }
+.release-history { margin-top: clamp(1.5rem, 5vw, 3rem); }
+.release-feature > h2, .release-history > h2 { font-size: clamp(1.55rem, 3vw, 2.25rem); margin-bottom: .8rem; }
+.release-feature .release-row { border: 0; padding: 0; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.release-row h3 { font-size: clamp(1.2rem, 3vw, 1.8rem); margin: 0 0 .55rem; }
+.release-status { margin: 0 0 .75rem; }
+.release-description { border: 1px solid #79688f; border-radius: .55rem; padding: .8rem; }
+@media (max-width: 38rem) {
+  .release-row.media-row, .release-feature .release-row { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
 </head>
@@ -101,6 +121,10 @@ nav { display: flex; flex-wrap: wrap; gap: .6rem 1.3rem; margin-bottom: 2rem; }
       <div class="series-copy">
         <h2><a href="#slime-slayer">Slime Slayer Series</a></h2>
         <p>Series description coming soon.</p>
+        <div class="release-actions">
+          <a class="release-primary" href="#slime-release-2">Latest version · 1.2</a>
+          <a href="#slime-history">Version history</a>
+        </div>
       </div>
     </li>
     <li>
@@ -128,12 +152,31 @@ nav { display: flex; flex-wrap: wrap; gap: .6rem 1.3rem; margin-bottom: 2rem; }
 <main class="view" id="contact-page" hidden><a class="back" href="#home">Back to Alisha’s Home</a><h1 tabindex="-1">Contact Alisha</h1><section class="contact-section" id="contact-email" tabindex="-1"><h2>Email</h2><p>Contact email coming soon.</p></section>
 <section class="contact-section" id="recruitment" tabindex="-1"><h2>Team Recruitment</h2><p>Competition team openings will be posted here.</p></section>
 <section class="contact-section" id="private-message" tabindex="-1"><h2>Private Messages</h2><p>Private messages are currently unavailable.</p></section></main>
-<main class="view" id="slime-slayer" hidden><a class="back" href="#arcade-page">Back to My Arcade</a><h1 tabindex="-1">Slime Slayer</h1><div id="slime-releases"><article class="media-row" id="slime-release-0" tabindex="-1"><div class="media-placeholder">Screenshot</div><div><h2>Slime Slayer 1.0</h2><p>Details coming soon.</p></div></article>
-<article class="media-row" id="slime-release-1" tabindex="-1"><div class="media-placeholder">Screenshot</div><div><h2>Slime Slayer 1.1</h2><p>Details coming soon.</p></div></article>
-<article class="media-row" id="slime-release-2" tabindex="-1"><div class="media-placeholder">Screenshot</div><div><h2>Slime Slayer 1.2</h2><p>Details coming soon.</p></div></article></div></main>
-<main class="view" id="recover-earth" hidden><a class="back" href="#arcade-page">Back to My Arcade</a><h1 tabindex="-1">Recover Earth</h1><article class="media-row" id="recover-earth-preview" tabindex="-1"><div class="media-placeholder">Screenshot</div><div><h2>Recover Earth</h2><p>Details coming soon.</p></div></article></main>
-<main class="view" id="ride-together" hidden><a class="back" href="#arcade-page">Back to My Arcade</a><h1 tabindex="-1">Ride Together</h1><article class="media-row" id="ride-together-preview" tabindex="-1"><div class="media-placeholder">Screenshot</div><div><h2>Ride Together</h2><p>Details coming soon.</p></div></article></main>
-<main class="view" id="summer-world" hidden><a class="back" href="#arcade-page">Back to My Arcade</a><h1 tabindex="-1">Summer World</h1><article class="media-row" id="summer-world-preview" tabindex="-1"><div class="media-placeholder">Screenshot</div><div><h2>Summer World</h2><p>Details coming soon.</p></div></article></main>
+<main class="view" id="slime-slayer" hidden><a class="back" href="#arcade-page">Back to My Arcade</a><h1 tabindex="-1">Slime Slayer</h1><section class="release-feature" aria-labelledby="slime-latest-title">
+  <h2 id="slime-latest-title">Latest Version</h2>
+  <article class="media-row release-row" id="slime-release-2" tabindex="-1">
+    <div class="media-placeholder">Screenshot</div>
+    <div>
+      <h3>Slime Slayer 1.2</h3>
+      <p class="release-status">Web build coming soon.</p>
+      <div class="release-description"><p>Version description coming soon.</p></div>
+    </div>
+  </article>
+</section>
+<section class="release-history" id="slime-history" tabindex="-1" aria-labelledby="slime-history-title">
+  <h2 id="slime-history-title">Version History</h2>
+  <article class="media-row release-row" id="slime-release-1" tabindex="-1">
+    <div class="media-placeholder">Screenshot</div>
+    <div><h3>Slime Slayer 1.1</h3><div class="release-description"><p>Version description coming soon.</p></div></div>
+  </article>
+  <article class="media-row release-row" id="slime-release-0" tabindex="-1">
+    <div class="media-placeholder">Screenshot</div>
+    <div><h3>Slime Slayer 1.0</h3><div class="release-description"><p>Version description coming soon.</p></div></div>
+  </article>
+</section></main>
+<main class="view" id="recover-earth" hidden><a class="back" href="#arcade-page">Back to My Arcade</a><h1 tabindex="-1">Recover Earth</h1><p class="release-status">No versions are available yet.</p></main>
+<main class="view" id="ride-together" hidden><a class="back" href="#arcade-page">Back to My Arcade</a><h1 tabindex="-1">Ride Together</h1><p class="release-status">No versions are available yet.</p></main>
+<main class="view" id="summer-world" hidden><a class="back" href="#arcade-page">Back to My Arcade</a><h1 tabindex="-1">Summer World</h1><p class="release-status">No versions are available yet.</p></main>
 <script>
 const views = [...document.querySelectorAll('main')];
 const home = document.getElementById('home');
