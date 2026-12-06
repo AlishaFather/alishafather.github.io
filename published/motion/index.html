@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Motion Play | Alisha’s Home</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #151225; color: #fff7ed; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(100% - 2rem, 80rem); margin: 1.25rem auto; }
+    a { color: #a9e9db; }
+    h1 { margin: .5rem 0 .65rem; font-size: clamp(1.65rem, 4vw, 2.6rem); }
+    p { margin: .4rem 0; color: #e8dfef; line-height: 1.45; }
+    button { min-height: 44px; padding: .55rem 1rem; border: 0; border-radius: .5rem; background: #82dfce; color: #151225; font: inherit; font-weight: 700; cursor: pointer; }
+    button:disabled { opacity: .65; }
+    .controls { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; margin: .8rem 0; }
+    iframe { width: 100%; aspect-ratio: 8 / 5; display: block; border: 1px solid #79688f; border-radius: .6rem; background: #10111e; }
+    [hidden] { display: none !important; }
+    details { margin-top: .7rem; }
+    summary { min-height: 44px; display: list-item; padding: .5rem 0; cursor: pointer; }
+    canvas { width: min(100%, 24rem); height: auto; border-radius: .5rem; }
+    video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    @media (orientation: landscape) and (max-height: 46rem) {
+      iframe { width: min(100%, max(22rem, calc((100svh - 10rem) * 1.6))); margin-inline: auto; }
+    }
+  </style>
+  <script type="module" crossorigin src="/motion/assets/index-DfqXKZrl.js"></script>
+</head>
+<body>
+<main>
+  <a id="back" href="/games/ride-together/">Back to Ride Together</a>
+  <h1 id="game-title">MoveNet Motion</h1>
+  <p id="instructions">Stand back so the camera can see both players and their wrists. Allow camera access to play.</p>
+  <div class="controls">
+    <button id="camera" type="button">Start camera</button>
+    <span id="status" role="status">Camera off</span>
+  </div>
+  <iframe id="game" title="Game" allow="fullscreen" hidden></iframe>
+  <details id="preview" open>
+    <summary>Camera preview</summary>
+    <canvas id="canvas" aria-label="Camera tracking preview"></canvas>
+  </details>
+  <video id="video" autoplay playsinline muted aria-hidden="true"></video>
+</main>
+</body>
+</html>

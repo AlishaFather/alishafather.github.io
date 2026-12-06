@@ -1,0 +1,11 @@
+Alisha Motion Web API v1
+
+Host the game and MoveNet on the same origin. Open /motion/?game=<URL-encoded game path>&title=<URL-encoded name>.
+Game paths use /games/.../play/. The motion page is the game's parent iframe.
+
+The parent window exposes AlishaMotion.version (1), getFrame() (latest JSON frame, or an empty string), and acknowledgeFrame() (optional receipt for the status indicator).
+Read at most about 30 times per second. Each frame contains version, type ("poses"), timestampMs, image {width,height,mirrored}, and poses[].
+A pose has trackingId, leftHandRaised, rightHandRaised, and 17 keypoints with name, x, y, and score. Coordinates are in the original image space. Only apply mirroring once.
+Ignore repeated frames and clear tracking after 500 ms without a fresh valid frame.
+
+Godot Web clients can use JavaScriptBridge from an unthreaded Compatibility build. Do not bundle the MoveNet model into the game export.
