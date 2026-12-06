@@ -103,6 +103,7 @@ a:hover, a:focus-visible { color: #f8accc; }
   #home .entries li { padding-block: .3rem; }
   #home .panel > h2 { font-size: clamp(1.6rem, 2vw, 2.2rem); }
 }
+.art-empty { grid-column: 1 / -1; }
 </style>
 </head>
 <body>
@@ -117,9 +118,9 @@ a:hover, a:focus-visible { color: #f8accc; }
 <li><a class="thumb-link" href="#recover-earth"><span class="thumb" aria-hidden="true"></span><span>Recover Earth</span></a></li>
 <li><a class="thumb-link" href="#ride-together"><span class="thumb" aria-hidden="true"></span><span>Ride Together</span></a></li>
 <li><a class="thumb-link" href="#summer-world"><span class="thumb" aria-hidden="true"></span><span>Summer World</span></a></li></ul></div></details><h2><a href="#arcade-page">Alisha’s Arcade</a></h2></section>
-<section class="panel" id="art"><details open><summary aria-label="Show or hide Alisha’s Art Portfolio"></summary><div class="panel-content"><ul class="entries" role="list"><li><a class="thumb-link" href="#drawing-1"><span class="thumb" aria-hidden="true"></span><span>Drawing #1</span></a></li>
-<li><a class="thumb-link" href="#drawing-2"><span class="thumb" aria-hidden="true"></span><span>Drawing #2</span></a></li>
-<li><a class="thumb-link" href="#drawing-3"><span class="thumb" aria-hidden="true"></span><span>Drawing #3</span></a></li>
+<section class="panel" id="art"><details open><summary aria-label="Show or hide Alisha’s Art Portfolio"></summary><div class="panel-content"><ul class="entries" role="list"><li><a class="thumb-link" href="#abstract-art"><span class="thumb" aria-hidden="true"></span><span>Abstract Art</span></a></li>
+<li><a class="thumb-link" href="#landscape-art"><span class="thumb" aria-hidden="true"></span><span>Landscape Art</span></a></li>
+<li><a class="thumb-link" href="#cartoon-art"><span class="thumb" aria-hidden="true"></span><span>Cartoon Art</span></a></li>
 </ul></div></details><h2><a href="#art-page">Alisha’s Art Portfolio</a></h2></section>
 <section class="panel" id="contact"><details open><summary aria-label="Show or hide Contact Alisha"></summary><div class="panel-content"><ul class="entries" role="list"><li><a class="thumb-link" href="#contact-email"><span class="thumb" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g stroke="#fff"><rect x="5" y="8" width="22" height="16" rx="2"/><path d="m6 10 10 7 10-7"/></g></svg></span><span>Email</span></a></li>
 <li><a class="thumb-link" href="#recruitment"><span class="thumb" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g stroke="#fff"><circle cx="10.5" cy="10" r="3.2"/><circle cx="21.5" cy="10" r="3.2"/><path d="M4.6 24v-2.8a5.9 5.9 0 0 1 11.8 0V24m1.6-7.6a5.9 5.9 0 0 1 9.4 4.8V24"/></g></svg></span><span>Team Recruitment</span></a></li>
@@ -132,9 +133,45 @@ a:hover, a:focus-visible { color: #f8accc; }
 <article class="media-row" id="math" tabindex="-1"><div class="media-placeholder">Award</div><div><h2>Math Awards</h2><p>Details coming soon.</p></div></article>
 <article class="media-row" id="drawing-awards" tabindex="-1"><div class="media-placeholder">Award</div><div><h2>Drawing Awards</h2><p>Details coming soon.</p></div></article>
 <article class="media-row" id="coding-awards" tabindex="-1"><div class="media-placeholder">Award</div><div><h2>Coding &amp; Game Design Awards</h2><p>Details coming soon.</p></div></article></main>
-<main class="view" id="art-page" hidden><a class="back" href="#home">Back to Alisha’s Home</a><h1 tabindex="-1">Alisha’s Art Portfolio</h1><article class="media-row" id="drawing-1" tabindex="-1"><div class="media-placeholder">Artwork</div><div><h2>Drawing #1</h2><p>Details coming soon.</p></div></article>
-<article class="media-row" id="drawing-2" tabindex="-1"><div class="media-placeholder">Artwork</div><div><h2>Drawing #2</h2><p>Details coming soon.</p></div></article>
-<article class="media-row" id="drawing-3" tabindex="-1"><div class="media-placeholder">Artwork</div><div><h2>Drawing #3</h2><p>Details coming soon.</p></div></article>
+<main class="view" id="art-page" hidden><a class="back" href="#home">Back to Alisha’s Home</a><h1 tabindex="-1">Alisha’s Art Portfolio</h1>
+  <ul class="series-cards" role="list">
+    <li>
+      <a class="series-cover media-placeholder" href="#abstract-art" aria-label="Open Abstract Art Series">Cover image coming soon</a>
+      <div class="series-copy">
+        <h2><a href="#abstract-art">Abstract Art Series</a></h2>
+        <p>Series description coming soon.</p>
+      </div>
+    </li>
+    <li>
+      <a class="series-cover media-placeholder" href="#landscape-art" aria-label="Open Landscape Art Series">Cover image coming soon</a>
+      <div class="series-copy">
+        <h2><a href="#landscape-art">Landscape Art Series</a></h2>
+        <p>Series description coming soon.</p>
+      </div>
+    </li>
+    <li>
+      <a class="series-cover media-placeholder" href="#cartoon-art" aria-label="Open Cartoon Art Series">Cover image coming soon</a>
+      <div class="series-copy">
+        <h2><a href="#cartoon-art">Cartoon Art Series</a></h2>
+        <p>Series description coming soon.</p>
+      </div>
+    </li>
+  </ul>
+</main>
+<main class="view" id="abstract-art" hidden>
+  <a class="back" href="#art-page">Back to My Art Portfolio</a>
+  <h1 tabindex="-1">Abstract Art Series</h1>
+  <p class="art-empty">Artwork coming soon.</p>
+</main>
+<main class="view" id="landscape-art" hidden>
+  <a class="back" href="#art-page">Back to My Art Portfolio</a>
+  <h1 tabindex="-1">Landscape Art Series</h1>
+  <p class="art-empty">Artwork coming soon.</p>
+</main>
+<main class="view" id="cartoon-art" hidden>
+  <a class="back" href="#art-page">Back to My Art Portfolio</a>
+  <h1 tabindex="-1">Cartoon Art Series</h1>
+  <p class="art-empty">Artwork coming soon.</p>
 </main>
 <main class="view" id="arcade-page" hidden><a class="back" href="#home">Back to Alisha’s Home</a><h1 tabindex="-1">Alisha’s Arcade</h1><ul class="series-cards" role="list">
     <li>
@@ -246,6 +283,7 @@ function showView() {
   }
 }
 if (location.hash === '#save-our-planet') history.replaceState(null, '', '#recover-earth');
+if (/^#drawing-[1-3]$/.test(location.hash)) history.replaceState(null, '', '#art-page');
 window.addEventListener('hashchange', showView);
 showView();
 </script>
