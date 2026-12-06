@@ -92,11 +92,14 @@ a:hover, a:focus-visible { color: #f8accc; }
   #home, #about-page, #art-page, #arcade-page, #contact-page { max-width: 106rem; padding: clamp(1rem, 3vh, 2rem) clamp(1rem, 3.5vw, 4rem); }
   #about-page, #art-page, #arcade-page, #contact-page { column-gap: clamp(2rem, 3vw, 3.75rem); }
   #about-page > h1, #art-page > h1, #arcade-page > h1, #contact-page > h1 { font-size: clamp(2.5rem, 5vw, 4.9rem); margin-bottom: 1.25rem; }
-  #home .panels { row-gap: clamp(1rem, 2.6vh, 1.8rem); column-gap: clamp(2rem, 3vw, 3.75rem); }
+  /* Share spare viewport height between two headers, five item gaps, and the row gap. */
+  #home { --home-space: max(0px, calc(100svh - 47rem)); }
+  #home .panels { row-gap: calc(clamp(1rem, 2.6vh, 1.8rem) + var(--home-space) * .22); column-gap: clamp(2rem, 3vw, 3.75rem); }
   #home .panel { padding: .7rem .85rem; }
   #home .panel summary { height: 2.75rem; }
   #home .panel > h2 { top: .8rem; }
-  #home .entries { gap: .35rem; }
+  #home .panel-content { padding-top: calc(.25rem + var(--home-space) * .13); }
+  #home .entries { gap: calc(.35rem + var(--home-space) * .086); }
   #home .entries li { padding-block: .3rem; }
   #home .panel > h2 { font-size: clamp(1.6rem, 2vw, 2.2rem); }
 }
