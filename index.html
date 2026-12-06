@@ -84,7 +84,7 @@ a:hover, a:focus-visible { color: #f8accc; }
   .release-row.media-row, .release-feature .release-row { grid-template-columns: minmax(0, 1fr); }
 }
 #home { max-width: 106rem; padding-inline: clamp(1rem, 3.5vw, 4rem); }
-#home > h1 { margin-bottom: clamp(1rem, 2vw, 1.6rem); font-size: clamp(2.5rem, 5vw, 4.9rem); }
+#home > h1 { margin-bottom: clamp(1rem, 2vw, 1.6rem); font-size: clamp(2.3rem, 4vw, 3.8rem); }
 #home .panels { row-gap: 1.75rem; }
 #home .entries .thumb-link { grid-template-columns: 3rem minmax(0, 1fr); gap: .85rem; font-size: clamp(1.05rem, 1.3vw, 1.3rem); line-height: 1.25; overflow-wrap: anywhere; }
 #home .thumb { width: 3rem; height: 3rem; border-radius: .5rem; }
@@ -92,13 +92,13 @@ a:hover, a:focus-visible { color: #f8accc; }
   #home, #about-page, #art-page, #arcade-page, #contact-page { max-width: 106rem; padding: clamp(1rem, 3vh, 2rem) clamp(1rem, 3.5vw, 4rem); }
   #about-page, #art-page, #arcade-page, #contact-page { column-gap: clamp(2rem, 3vw, 3.75rem); }
   #about-page > h1, #art-page > h1, #arcade-page > h1, #contact-page > h1 { font-size: clamp(2.5rem, 5vw, 4.9rem); margin-bottom: 1.25rem; }
-  /* Share spare viewport height between two headers, five item gaps, and the row gap. */
+  /* Share spare viewport height between two headers, six item gaps, and the row gap. */
   #home { --home-space: max(0px, calc(100svh - 47rem)); }
-  #home .panels { row-gap: calc((clamp(1rem, 2.6vh, 1.8rem) + var(--home-space) * .22) * 2 / 3); column-gap: clamp(2rem, 3vw, 3.75rem); }
+  #home .panels { row-gap: calc(clamp(.65rem, 1.2vh, .9rem) + var(--home-space) * .045); column-gap: clamp(2rem, 3vw, 3.75rem); }
   #home .panel { padding: .7rem .85rem; }
-  #home .panel summary { height: 2.75rem; }
+  #home .panel summary { height: 2.35rem; }
   #home .panel > h2 { top: .8rem; }
-  #home .panel-content { padding-top: calc(.25rem + var(--home-space) * .13); }
+  #home .panel-content { padding-top: calc(.25rem + var(--home-space) * .065); }
   #home .entries { gap: calc(.35rem + var(--home-space) * .086); }
   #home .entries li { padding-block: .3rem; }
   #home .panel > h2 { font-size: clamp(1.6rem, 2vw, 2.2rem); }
@@ -119,13 +119,15 @@ a:hover, a:focus-visible { color: #f8accc; }
 <li><a class="thumb-link" href="#recover-earth"><span class="thumb" aria-hidden="true"></span><span>Recover Earth</span></a></li>
 <li><a class="thumb-link" href="#ride-together"><span class="thumb" aria-hidden="true"></span><span>Ride Together</span></a></li>
 <li><a class="thumb-link" href="#summer-world"><span class="thumb" aria-hidden="true"></span><span>Summer World</span></a></li></ul></div></details><h2><a href="#arcade-page">Alisha’s Arcade</a></h2></section>
-<section class="panel" id="art"><details open><summary aria-label="Show or hide Alisha’s Art Portfolio"></summary><div class="panel-content"><ul class="entries" role="list"><li><a class="thumb-link" href="#abstract-art"><span class="thumb" aria-hidden="true"></span><span>Abstract Art</span></a></li>
-<li><a class="thumb-link" href="#landscape-art"><span class="thumb" aria-hidden="true"></span><span>Landscape Art</span></a></li>
-<li><a class="thumb-link" href="#cartoon-art"><span class="thumb" aria-hidden="true"></span><span>Cartoon Art</span></a></li>
+<section class="panel" id="art"><details open><summary aria-label="Show or hide Alisha’s Art Portfolio"></summary><div class="panel-content"><ul class="entries" role="list"><li><a class="thumb-link" href="#abstract-art"><span class="thumb" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#e6b8ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="12" r="5"/><path d="m15 23 5-10 6 10Z"/><path d="M6 23c1.5-3 3.5-3 5-1s3.5 2 5-1"/></svg></span><span>Abstract Art</span></a></li>
+<li><a class="thumb-link" href="#landscape-art"><span class="thumb" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#a8eddb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="23" cy="9" r="3"/><path d="M4 24 12 11l6 10 3-5 7 8ZM10 14l2 2 2-2"/></svg></span><span>Landscape Art</span></a></li>
+<li><a class="thumb-link" href="#cartoon-art"><span class="thumb" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#ffcf9d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="7" width="22" height="18" rx="6"/><path d="M11 14h.1m9.9 0h.1M12 18c1.8 3 6.2 3 8 0"/></svg></span><span>Cartoon Art</span></a></li>
+<li><a class="thumb-link" href="#game-asset"><span class="thumb" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#b4d9ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 5 10 5.5v11L16 27 6 21.5v-11ZM6 10.5l10 5.6 10-5.6M16 16v11m-5-19.2 10 5.5"/></svg></span><span>Game Asset</span></a></li>
 </ul></div></details><h2><a href="#art-page">Alisha’s Art Portfolio</a></h2></section>
 <section class="panel" id="contact"><details open><summary aria-label="Show or hide Contact Alisha"></summary><div class="panel-content"><ul class="entries" role="list"><li><a class="thumb-link" href="#contact-email"><span class="thumb" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g stroke="#fff"><rect x="5" y="8" width="22" height="16" rx="2"/><path d="m6 10 10 7 10-7"/></g></svg></span><span>Email</span></a></li>
 <li><a class="thumb-link" href="#recruitment"><span class="thumb" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g stroke="#fff"><circle cx="10.5" cy="10" r="3.2"/><circle cx="21.5" cy="10" r="3.2"/><path d="M4.6 24v-2.8a5.9 5.9 0 0 1 11.8 0V24m1.6-7.6a5.9 5.9 0 0 1 9.4 4.8V24"/></g></svg></span><span>Team Recruitment</span></a></li>
 <li><a class="thumb-link" href="#devlog"><span class="thumb" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="8" width="22" height="16" rx="3"/><path d="m14 12 6 4-6 4Z"/></svg></span><span>Devlog</span></a></li>
+<li><a class="thumb-link" href="#announcement"><span class="thumb" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 14 23 8v16l-12-6H7a2 2 0 0 1 0-4Zm0 4 2 6H9l-2-6m19-6 3-2m-3 6h4m-4 4 3 2"/></svg></span><span>Announcement</span></a></li>
 </ul></div></details><h2><a href="#contact-page">Contact Alisha</a></h2></section>
 </div>
 </main>
@@ -157,6 +159,13 @@ a:hover, a:focus-visible { color: #f8accc; }
         <p>Series description coming soon.</p>
       </div>
     </li>
+    <li>
+      <a class="series-cover media-placeholder" href="#game-asset" aria-label="Open Game Asset Series">Cover image coming soon</a>
+      <div class="series-copy">
+        <h2><a href="#game-asset">Game Asset Series</a></h2>
+        <p>Series description coming soon.</p>
+      </div>
+    </li>
   </ul>
 </main>
 <main class="view" id="abstract-art" hidden>
@@ -173,6 +182,11 @@ a:hover, a:focus-visible { color: #f8accc; }
   <a class="back" href="#art-page">Back to My Art Portfolio</a>
   <h1 tabindex="-1">Cartoon Art Series</h1>
   <p class="art-empty">Artwork coming soon.</p>
+</main>
+<main class="view" id="game-asset" hidden>
+  <a class="back" href="#art-page">Back to My Art Portfolio</a>
+  <h1 tabindex="-1">Game Asset Series</h1>
+  <p class="art-empty">Game assets coming soon.</p>
 </main>
 <main class="view" id="arcade-page" hidden><a class="back" href="#home">Back to Alisha’s Home</a><h1 tabindex="-1">Alisha’s Arcade</h1><ul class="series-cards" role="list">
     <li>
@@ -222,7 +236,8 @@ a:hover, a:focus-visible { color: #f8accc; }
   </ul></main>
 <main class="view" id="contact-page" hidden><a class="back" href="#home">Back to Alisha’s Home</a><h1 tabindex="-1">Contact Alisha</h1><section class="contact-section"><h2><a href="#contact-email">Email</a></h2><p>Contact email coming soon.</p></section>
 <section class="contact-section"><h2><a href="#recruitment">Team Recruitment</a></h2><p>Competition team openings will be posted here.</p></section>
-<section class="contact-section"><h2><a href="#devlog">Devlog</a></h2><p>Development videos coming soon.</p></section></main>
+<section class="contact-section"><h2><a href="#devlog">Devlog</a></h2><p>Development videos coming soon.</p></section>
+<section class="contact-section"><h2><a href="#announcement">Announcement</a></h2><p>Announcements will be posted here.</p></section></main>
 <main class="view" id="slime-slayer" hidden><a class="back" href="#arcade-page">Back to My Arcade</a><h1 tabindex="-1">Slime Slayer</h1><section class="release-feature" aria-labelledby="slime-latest-title">
   <h2 id="slime-latest-title">Latest Version</h2>
   <article class="media-row release-row" id="slime-release-2" tabindex="-1">
@@ -300,6 +315,11 @@ a:hover, a:focus-visible { color: #f8accc; }
   <a class="back" href="#contact-page">Back to Contact Alisha</a>
   <h1 tabindex="-1">Devlog</h1>
   <div class="contact-section topic-content"><p>Development videos coming soon.</p></div>
+</main>
+<main class="view topic-page" id="announcement" hidden>
+  <a class="back" href="#contact-page">Back to Contact Alisha</a>
+  <h1 tabindex="-1">Announcement</h1>
+  <div class="contact-section topic-content"><p>Announcements will be posted here.</p></div>
 </main>
 <script>
 const views = [...document.querySelectorAll('main')];
