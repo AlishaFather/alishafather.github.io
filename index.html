@@ -94,12 +94,12 @@ a:hover, a:focus-visible { color: #f8accc; }
   #about-page > h1, #art-page > h1, #arcade-page > h1, #contact-page > h1 { font-size: clamp(2.5rem, 5vw, 4.9rem); margin-bottom: 1.25rem; }
   /* Share spare viewport height between two headers, six item gaps, and the row gap. */
   #home { --home-space: max(0px, calc(100svh - 47rem)); }
-  #home .panels { row-gap: calc(clamp(.65rem, 1.2vh, .9rem) + var(--home-space) * .045); column-gap: clamp(2rem, 3vw, 3.75rem); }
+  #home .panels { row-gap: calc((clamp(.65rem, 1.2vh, .9rem) + var(--home-space) * .045) * 1.75); column-gap: clamp(2rem, 3vw, 3.75rem); }
   #home .panel { padding: .7rem .85rem; }
   #home .panel summary { height: 2.35rem; }
   #home .panel > h2 { top: .8rem; }
-  #home .panel-content { padding-top: calc(.25rem + var(--home-space) * .065); }
-  #home .entries { gap: calc(.35rem + var(--home-space) * .086); }
+  #home .panel-content { padding-top: calc((.25rem + var(--home-space) * .065) * 1.75); }
+  #home .entries { gap: calc((.35rem + var(--home-space) * .086) * .7); }
   #home .entries li { padding-block: .3rem; }
   #home .panel > h2 { font-size: clamp(1.6rem, 2vw, 2.2rem); }
 }
