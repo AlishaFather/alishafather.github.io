@@ -44,17 +44,10 @@ nav { display: flex; flex-wrap: wrap; gap: .6rem 1.3rem; margin-bottom: 2rem; }
 .entries a { display: block; font-weight: 600; }
 .entries .thumb-link { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: center; gap: .55rem; text-decoration: none; }
 .thumb { width: 2rem; height: 2rem; border: 1px dashed #a590bb; border-radius: .35rem; background: #211a35; }
-.entries li:has(.release-toggle) .thumb-link { margin-left: 1.2rem; }
-.release-toggle { position: absolute; top: .65rem; left: .3rem; min-width: 1rem; min-height: 1.8rem; border: 0; border-radius: .25rem; background: transparent; color: inherit; cursor: pointer; }
-.release-toggle:hover, .release-toggle:focus-visible { background: #57456f; }
 .view { max-width: 58rem; }
 .back { display: inline-block; margin-bottom: 1.5rem; }
 .media-row { display: grid; grid-template-columns: minmax(4rem, 42%) minmax(0, 1fr); gap: clamp(.8rem, 4vw, 2rem); align-items: start; padding: 1.3rem 0; border-top: 1px solid #79688f; scroll-margin-top: 1rem; }
 .media-placeholder { display: grid; place-items: center; aspect-ratio: 16 / 10; min-height: 2rem; border: 1px dashed #a590bb; border-radius: .65rem; background: #211a35; color: #e4d9ee; font-size: .85rem; text-align: center; overflow-wrap: anywhere; }
-#home-releases { padding-top: .6rem; }
-#home-releases .media-row { grid-template-columns: minmax(0, 38%) minmax(0, 1fr); gap: .55rem; padding: .75rem 0 .35rem; }
-#home-releases h2 { position: static; font-size: .85rem; }
-#home-releases p, #home-releases .media-placeholder { font-size: .72rem; }
 .contact-section { padding: 1.2rem 0; border-top: 1px solid #79688f; }
 </style>
 </head>
@@ -72,13 +65,14 @@ nav { display: flex; flex-wrap: wrap; gap: .6rem 1.3rem; margin-bottom: 2rem; }
 <li><a class="thumb-link" href="#drawing-2"><span class="thumb" aria-hidden="true"></span><span>Drawing #2</span></a></li>
 <li><a class="thumb-link" href="#drawing-3"><span class="thumb" aria-hidden="true"></span><span>Drawing #3</span></a></li>
 <li><a class="thumb-link" href="#drawing-4"><span class="thumb" aria-hidden="true"></span><span>Drawing #4</span></a></li></ul></div></details><h2><a href="#art-page">Alisha’s Art Portfolio</a></h2></section>
-<section class="panel" id="arcade"><details open><summary aria-label="Show or hide Alisha’s Arcade"></summary><div class="panel-content"><ul class="entries" role="list"><li><a class="thumb-link" href="#slime-slayer"><span class="thumb" aria-hidden="true"></span><span>Slime Slayer</span></a><button class="release-toggle" type="button" aria-label="Slime Slayer versions" aria-expanded="false" aria-controls="home-releases">▸</button><div id="home-releases" hidden></div></li>
+<section class="panel" id="arcade"><details open><summary aria-label="Show or hide Alisha’s Arcade"></summary><div class="panel-content"><ul class="entries" role="list"><li><a class="thumb-link" href="#slime-slayer"><span class="thumb" aria-hidden="true"></span><span>Slime Slayer</span></a></li>
 <li><a class="thumb-link" href="#recover-earth"><span class="thumb" aria-hidden="true"></span><span>Recover Earth</span></a></li>
 <li><a class="thumb-link" href="#ride-together"><span class="thumb" aria-hidden="true"></span><span>Ride together</span></a></li>
 <li><a class="thumb-link" href="#summer-world"><span class="thumb" aria-hidden="true"></span><span>Summer World</span></a></li></ul></div></details><h2><a href="#arcade-page">Alisha’s Arcade</a></h2></section>
-<section class="panel" id="contact"><details open><summary aria-label="Show or hide Contact Alisha"></summary><div class="panel-content"><ul class="entries" role="list"><li><a  href="#contact-email"><span>Email</span></a></li>
-<li><a  href="#recruitment"><span>Team Recruitment</span></a></li>
-<li><a  href="#private-message"><span>Private Messages</span></a></li></ul></div></details><h2><a href="#contact-page">Contact Alisha</a></h2></section>
+<section class="panel" id="contact"><details open><summary aria-label="Show or hide Contact Alisha"></summary><div class="panel-content"><ul class="entries" role="list"><li><a class="thumb-link" href="#contact-email"><span class="thumb" aria-hidden="true"></span><span>Email</span></a></li>
+<li><a class="thumb-link" href="#recruitment"><span class="thumb" aria-hidden="true"></span><span>Team Recruitment</span></a></li>
+<li><a class="thumb-link" href="#private-message"><span class="thumb" aria-hidden="true"></span><span>Private Messages</span></a></li>
+<li aria-hidden="true"><span class="thumb" style="display: block"></span></li></ul></div></details><h2><a href="#contact-page">Contact Alisha</a></h2></section>
 </div>
 </main>
 <main class="view" id="about-page" hidden><a class="back" href="#home">Back to Alisha’s Home</a><h1 tabindex="-1">About Alisha</h1><article class="media-row" id="resume" tabindex="-1"><div class="media-placeholder">Resume</div><div><h2>Resume</h2><p>Details coming soon.</p></div></article>
@@ -106,19 +100,6 @@ nav { display: flex; flex-wrap: wrap; gap: .6rem 1.3rem; margin-bottom: 2rem; }
 <script>
 const views = [...document.querySelectorAll('main')];
 const home = document.getElementById('home');
-const preview = document.getElementById('home-releases');
-const toggle = document.querySelector('.release-toggle');
-for (const release of document.getElementById('slime-releases').children) {
-  const copy = release.cloneNode(true);
-  copy.removeAttribute('id');
-  preview.append(copy);
-}
-toggle.addEventListener('click', () => {
-  const expanded = preview.hidden;
-  preview.hidden = !expanded;
-  toggle.setAttribute('aria-expanded', String(expanded));
-  toggle.textContent = expanded ? '▾' : '▸';
-});
 function showView() {
   const target = document.getElementById(location.hash.slice(1));
   const view = target?.closest('main') ?? home;
