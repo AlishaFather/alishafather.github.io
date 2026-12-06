@@ -30,7 +30,6 @@ h2 { margin: 0 0 .5rem; font-size: 1.25rem; line-height: 1.2; }
 p { margin: 0; color: #e4d9ee; line-height: 1.5; }
 a { color: inherit; text-underline-offset: .2em; }
 a:hover, a:focus-visible { color: #f8accc; }
-nav { display: flex; flex-wrap: wrap; gap: .6rem 1.3rem; margin-bottom: 2rem; }
 .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); align-items: start; gap: 1rem; }
 .panel { position: relative; min-height: 5rem; padding: 1rem; border: 1px solid #79688f; border-top: 4px solid #c6a7ff; border-radius: 1rem; background: #211a35; }
 .panel#about { border-top-color: #f8accc; }
@@ -81,12 +80,20 @@ nav { display: flex; flex-wrap: wrap; gap: .6rem 1.3rem; margin-bottom: 2rem; }
 @media (max-width: 38rem) {
   .release-row.media-row, .release-feature .release-row { grid-template-columns: minmax(0, 1fr); }
 }
+#home { max-width: 106rem; padding-inline: clamp(1rem, 3.5vw, 4rem); }
+#home > h1 { margin-bottom: clamp(2rem, 4vw, 4rem); }
+#home .panels { row-gap: 1.75rem; }
+#home .entries .thumb-link { grid-template-columns: 3rem minmax(0, 1fr); gap: .85rem; font-size: clamp(1.05rem, 1.3vw, 1.3rem); line-height: 1.25; overflow-wrap: anywhere; }
+#home .thumb { width: 3rem; height: 3rem; border-radius: .5rem; }
+@media (min-width: 56rem) and (orientation: landscape) {
+  #home .panels { row-gap: clamp(3.5rem, 5.5vw, 6.5rem); column-gap: clamp(2rem, 3vw, 3.75rem); }
+  #home .panel > h2 { font-size: clamp(1.6rem, 2vw, 2.2rem); }
+}
 </style>
 </head>
 <body>
 <main id="home">
 <h1 tabindex="-1">Alisha's <span>Home</span></h1>
-<nav aria-label="Sections"><a href="#about">About me</a><a href="#arcade">My Arcade</a><a href="#art">My Art Portfolio</a><a href="#contact">Contact me</a></nav>
 <div class="panels">
 <section class="panel" id="about"><details open><summary aria-label="Show or hide About Alisha"></summary><div class="panel-content"><ul class="entries" role="list"><li><a class="thumb-link" href="#english"><span class="thumb" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#ffd0e4" font-family="system-ui,sans-serif" font-weight="800"><text x="2.4" y="23" font-size="20">A</text><text x="16.1" y="21.5" font-size="9">BC</text></g></svg></span><span>English Certification</span></a></li>
 <li><a class="thumb-link" href="#math"><span class="thumb" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#cfe6ff" font-family="system-ui,sans-serif" font-weight="800"><text x="3.8" y="23" font-size="21">1</text><text x="16.2" y="21.5" font-size="10">23</text></g></svg></span><span>Math Awards</span></a></li>
