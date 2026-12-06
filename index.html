@@ -105,6 +105,13 @@ a:hover, a:focus-visible { color: #f8accc; }
 }
 .art-empty { grid-column: 1 / -1; }
 .topic-page > .topic-content { grid-column: 1 / -1; }
+.motion-games { margin-top: 1.25rem; gap: 1rem; }
+.motion-games > div { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; border: 1px solid #79688f; border-radius: .65rem; padding: 1rem; }
+.motion-games h3 { margin: 0; }
+.motion-games a { margin-top: auto; }
+@media (max-width: 38rem) {
+  .motion-games { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
 </head>
 <body>
@@ -218,7 +225,7 @@ a:hover, a:focus-visible { color: #f8accc; }
         <p>Series description coming soon.</p>
       </div>
       <div class="release-actions">
-        <a class="release-primary" href="#ride-together-latest">Latest version</a>
+        <a class="release-primary" href="#ride-together-latest">Play motion games</a>
         <a class="release-secondary" href="#ride-together-history">Version history</a>
       </div>
     </li>
@@ -269,7 +276,20 @@ a:hover, a:focus-visible { color: #f8accc; }
 </section></main>
 <main class="view" id="ride-together" hidden><a class="back" href="#arcade-page">Back to My Arcade</a><h1 tabindex="-1">Ride Together</h1>
 <section class="release-feature" id="ride-together-latest" tabindex="-1">
-  <h2>Latest Version</h2><p>No playable build is available yet.</p>
+  <h2>Play with Motion Controls</h2>
+  <p>Choose a game, then start the camera on the Motion Play page. Both players should be visible in the frame.</p>
+  <div class="release-actions motion-games">
+    <div>
+      <h3>test1</h3>
+      <p>MoveNet Volley. Each player keeps a ball in the air on their own side of the court.</p>
+      <a class="release-primary" href="/motion/?game=%2Fgames%2Fride-together%2Ftest1%2Fplay%2F&amp;title=test1">Play test1</a>
+    </div>
+    <div>
+      <h3>test2</h3>
+      <p>MoveNet Duel – Rally Court. Two players rally across the net and compete to win the point.</p>
+      <a class="release-primary" href="/motion/?game=%2Fgames%2Fride-together%2Ftest2%2Fplay%2F&amp;title=test2">Play test2</a>
+    </div>
+  </div>
 </section>
 <section class="release-history" id="ride-together-history" tabindex="-1">
   <h2>Version History</h2><p>No earlier versions have been added yet.</p>
