@@ -5,141 +5,123 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alisha's Home</title>
 <style>
-:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #151225; color: #fff7ed; }
+:root { color-scheme: dark; font: 100% system-ui, sans-serif; color: #fff7ed; background: #151225; }
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100svh; background: radial-gradient(ellipse at 12% 0%, #4a2772, transparent 60%), radial-gradient(ellipse at 95% 100%, #174951, transparent 55%); }
-main { max-width: 76rem; margin: 0 auto; padding: clamp(2rem, 8vw, 7rem) clamp(1rem, 5vw, 4rem); }
-h1 { font-size: clamp(3.4rem, 10vw, 7.5rem); line-height: .95; letter-spacing: -.07em; margin: 0 0 2rem; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 12% 0%, #4a2772, transparent 60%), radial-gradient(ellipse at 95% 100%, #174951, transparent 55%); }
+main { max-width: 76rem; margin: auto; padding: clamp(2rem, 7vw, 6rem) clamp(1rem, 5vw, 4rem); }
+h1 { font-size: clamp(2.8rem, 8vw, 6rem); line-height: 1; letter-spacing: -.06em; margin: 0 0 1.75rem; }
 h1 span { color: #f8accc; }
-nav { display: flex; flex-wrap: wrap; gap: .6rem 1.3rem; margin-bottom: 2.75rem; }
-a { color: #fff7ed; text-underline-offset: .25em; }
+h2 { margin: 0 0 .5rem; font-size: 1.25rem; line-height: 1.2; }
+p { margin: 0; color: #e4d9ee; line-height: 1.5; }
+a { color: inherit; text-underline-offset: .2em; }
 a:hover, a:focus-visible { color: #f8accc; }
-.sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
-section { background: #211a35; border: 1px solid #79688f; border-top: 4px solid var(--accent); border-radius: 1.1rem; min-height: 12rem; padding: 1.35rem; scroll-margin-top: 1rem; }
-section:nth-child(1) { --accent: #f8accc; }
-section:nth-child(2) { --accent: #c6a7ff; }
-section:nth-child(3) { --accent: #82dfce; }
-section:nth-child(4) { --accent: #ffc993; }
-section:target { outline: 2px solid var(--accent); outline-offset: 3px; }
-h2 { margin: 0 0 .7rem; font-size: 1.3rem; line-height: 1.2; }
-p { color: #e4d9ee; line-height: 1.55; margin: 0; }
-.game-series { display: grid; gap: .55rem; list-style: none; padding: 0; margin: .85rem 0 0; }
-.game-releases { display: grid; gap: .8rem; list-style: none; padding: 0; margin: .8rem 0 0; }
-.game-release { display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 1fr); align-items: start; gap: .55rem; padding: .7rem 0 0; border-top: 1px solid #79688f; border-radius: 0; }
-.game-preview { display: grid; place-items: center; min-height: 2.5rem; aspect-ratio: 16 / 10; border: 1px dashed #a590bb; border-radius: .4rem; background: #211a35; color: #e4d9ee; font-size: .65rem; text-align: center; overflow-wrap: anywhere; }
-.game-release h3 { margin: 0 0 .25rem; font-size: .875rem; line-height: 1.2; }
-.game-release p { font-size: .75rem; font-weight: 400; }
-.game-card { padding: .55rem; background: #302647; border-radius: .55rem; }
-.game-card-heading { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: center; gap: .55rem; }
-.game-card-heading:has(.game-toggle) { grid-template-columns: 2rem 1.5rem minmax(0, 1fr); }
-.game-card-heading a { font-weight: 600; grid-column: -2; }
-.game-thumb { width: 2rem; height: 2rem; border: 1px dashed #a590bb; border-radius: .35rem; background: #211a35; }
-.game-toggle { grid-area: 1 / 2; border: 0; border-radius: .3rem; padding: 0; min-height: 1.7rem; color: inherit; background: transparent; cursor: pointer; }
-.game-toggle:hover, .game-toggle:focus-visible { background: #57456f; }
-.game-toggle::before { content: '▸'; }
-.game-toggle[aria-expanded="true"]::before { content: '▾'; }
-.game-releases[hidden] { display: none; }
-.series-page { display: none; max-width: 55rem; }
-.series-page:target { display: block; }
-.series-page:target ~ .home-page { display: none; }
-.series-page h1 { font-size: clamp(2.5rem, 8vw, 5.5rem); }
-.series-page .game-release { grid-template-columns: minmax(4rem, 32%) minmax(0, 1fr); gap: clamp(.75rem, 4vw, 1.6rem); }
-.series-page .game-release h3 { font-size: clamp(1rem, 3vw, 1.4rem); }
-.series-page .game-release p { font-size: .95rem; }
-.arcade-back { display: inline-block; margin-bottom: 1.5rem; }
+nav { display: flex; flex-wrap: wrap; gap: .6rem 1.3rem; margin-bottom: 2rem; }
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); align-items: start; gap: 1rem; }
+.panel { position: relative; min-height: 5rem; padding: 1rem; border: 1px solid #79688f; border-top: 4px solid #c6a7ff; border-radius: 1rem; background: #211a35; }
+.panel:nth-child(1) { border-top-color: #f8accc; }
+.panel:nth-child(3) { border-top-color: #82dfce; }
+.panel:nth-child(4) { border-top-color: #ffc993; }
+.panel h2 { position: absolute; top: 1.05rem; left: 2.55rem; right: .65rem; font-size: 1.1rem; }
+.panel summary { width: 1.3rem; height: 2.7rem; cursor: pointer; }
+.panel-content { padding-top: .25rem; }
+.entries { list-style: none; display: grid; gap: .5rem; padding: 0; margin: 0; }
+.entries li { position: relative; background: #302647; border-radius: .5rem; padding: .55rem .65rem; }
+.entries a { display: block; font-weight: 600; }
+.entries .thumb-link { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: center; gap: .55rem; text-decoration: none; }
+.thumb { width: 2rem; height: 2rem; border: 1px dashed #a590bb; border-radius: .35rem; background: #211a35; }
+.entries li:has(.release-toggle) .thumb-link { margin-left: 1.2rem; }
+.release-toggle { position: absolute; top: .65rem; left: .3rem; min-width: 1rem; min-height: 1.8rem; border: 0; border-radius: .25rem; background: transparent; color: inherit; cursor: pointer; }
+.release-toggle:hover, .release-toggle:focus-visible { background: #57456f; }
+.view { max-width: 58rem; }
+.back { display: inline-block; margin-bottom: 1.5rem; }
+.media-row { display: grid; grid-template-columns: minmax(4rem, 42%) minmax(0, 1fr); gap: clamp(.8rem, 4vw, 2rem); align-items: start; padding: 1.3rem 0; border-top: 1px solid #79688f; scroll-margin-top: 1rem; }
+.media-placeholder { display: grid; place-items: center; aspect-ratio: 16 / 10; min-height: 2rem; border: 1px dashed #a590bb; border-radius: .65rem; background: #211a35; color: #e4d9ee; font-size: .85rem; text-align: center; overflow-wrap: anywhere; }
+#home-releases { padding-top: .6rem; }
+#home-releases .media-row { grid-template-columns: minmax(0, 38%) minmax(0, 1fr); gap: .55rem; padding: .75rem 0 .35rem; }
+#home-releases h2 { position: static; font-size: .85rem; }
+#home-releases p, #home-releases .media-placeholder { font-size: .72rem; }
+.contact-section { padding: 1.2rem 0; border-top: 1px solid #79688f; }
 </style>
 </head>
 <body>
-<main class="series-page" id="slime-slayer" aria-labelledby="slime-slayer-title" tabindex="-1">
-  <a class="arcade-back" href="#arcade">Back to My Arcade</a>
-  <h1 id="slime-slayer-title">Slime slayer</h1>
-  <ol class="game-releases" id="slime-releases" role="list">
-    <li class="game-release">
-      <div class="game-preview">Screenshot</div>
-      <div><h3>Slime slayer 1.0</h3><p>Description coming soon.</p></div>
-    </li>
-    <li class="game-release">
-      <div class="game-preview">Screenshot</div>
-      <div><h3>Slime slayer 1.1</h3><p>Description coming soon.</p></div>
-    </li>
-    <li class="game-release">
-      <div class="game-preview">Screenshot</div>
-      <div><h3>Slime slayer 1.2</h3><p>Description coming soon.</p></div>
-    </li>
-  </ol>
+<main id="home">
+<h1 tabindex="-1">Alisha's <span>Home</span></h1>
+<nav aria-label="Sections"><a href="#about">About me</a><a href="#art">My Art Portfolio</a><a href="#arcade">My Arcade</a><a href="#contact">Contact me</a></nav>
+<div class="panels">
+<section class="panel" id="about"><details open><summary aria-label="Show or hide About Alisha"></summary><div class="panel-content"><ul class="entries" role="list"><li><a  href="#resume"><span>Resume</span></a></li>
+<li><a  href="#english"><span>English Certification</span></a></li>
+<li><a  href="#math"><span>Math Awards</span></a></li>
+<li><a  href="#drawing-awards"><span>Drawing Awards</span></a></li>
+<li><a  href="#coding-awards"><span>Coding &amp; Game Design Awards</span></a></li></ul></div></details><h2><a href="#about-page">About Alisha</a></h2></section>
+<section class="panel" id="art"><details open><summary aria-label="Show or hide Alisha’s Art Portfolio"></summary><div class="panel-content"><ul class="entries" role="list"><li><a class="thumb-link" href="#drawing-1"><span class="thumb" aria-hidden="true"></span><span>Drawing #1</span></a></li>
+<li><a class="thumb-link" href="#drawing-2"><span class="thumb" aria-hidden="true"></span><span>Drawing #2</span></a></li>
+<li><a class="thumb-link" href="#drawing-3"><span class="thumb" aria-hidden="true"></span><span>Drawing #3</span></a></li>
+<li><a class="thumb-link" href="#drawing-4"><span class="thumb" aria-hidden="true"></span><span>Drawing #4</span></a></li></ul></div></details><h2><a href="#art-page">Alisha’s Art Portfolio</a></h2></section>
+<section class="panel" id="arcade"><details open><summary aria-label="Show or hide Alisha’s Arcade"></summary><div class="panel-content"><ul class="entries" role="list"><li><a class="thumb-link" href="#slime-slayer"><span class="thumb" aria-hidden="true"></span><span>Slime Slayer</span></a><button class="release-toggle" type="button" aria-label="Slime Slayer versions" aria-expanded="false" aria-controls="home-releases">▸</button><div id="home-releases" hidden></div></li>
+<li><a class="thumb-link" href="#recover-earth"><span class="thumb" aria-hidden="true"></span><span>Recover Earth</span></a></li>
+<li><a class="thumb-link" href="#ride-together"><span class="thumb" aria-hidden="true"></span><span>Ride together</span></a></li>
+<li><a class="thumb-link" href="#summer-world"><span class="thumb" aria-hidden="true"></span><span>Summer World</span></a></li></ul></div></details><h2><a href="#arcade-page">Alisha’s Arcade</a></h2></section>
+<section class="panel" id="contact"><details open><summary aria-label="Show or hide Contact Alisha"></summary><div class="panel-content"><ul class="entries" role="list"><li><a  href="#contact-email"><span>Email</span></a></li>
+<li><a  href="#recruitment"><span>Team Recruitment</span></a></li>
+<li><a  href="#private-message"><span>Private Messages</span></a></li></ul></div></details><h2><a href="#contact-page">Contact Alisha</a></h2></section>
+</div>
 </main>
-<main class="series-page" id="save-our-planet" aria-labelledby="save-our-planet-title" tabindex="-1">
-  <a class="arcade-back" href="#arcade">Back to My Arcade</a>
-  <h1 id="save-our-planet-title">Save Our Planet</h1>
-  <p>Games coming soon.</p>
-</main>
-<main class="series-page" id="ride-together" aria-labelledby="ride-together-title" tabindex="-1">
-  <a class="arcade-back" href="#arcade">Back to My Arcade</a>
-  <h1 id="ride-together-title">Ride together</h1>
-  <p>Games coming soon.</p>
-</main>
-<main class="series-page" id="summer-world" aria-labelledby="summer-world-title" tabindex="-1">
-  <a class="arcade-back" href="#arcade">Back to My Arcade</a>
-  <h1 id="summer-world-title">Summer World</h1>
-  <p>Games coming soon.</p>
-</main>
-<main class="home-page">
-<h1>Alisha's <span>Home</span></h1>
-<nav aria-label="Sections">
-<a href="#about">About me</a>
-<a href="#art">My Art Portfolio</a>
-<a href="#arcade">My Arcade</a>
-<a href="#contact">Contact me</a>
-</nav>
-<div class="sections">
-<section id="about"><h2>About Alisha</h2><p>Introduction coming soon.</p></section>
-<section id="art"><h2>Alisha's Art Portfolio</h2><p>Drawings coming soon.</p></section>
-    <section id="arcade">
-      <h2>Alisha's Arcade</h2>
-      <ul class="game-series" role="list">
-        <li class="game-card">
-          <div class="game-card-heading">
-            <span class="game-thumb" aria-hidden="true"></span>
-            <a href="#slime-slayer">Slime slayer</a>
-            <button class="game-toggle" type="button" aria-label="Slime slayer versions" aria-expanded="false" aria-controls="slime-home-releases"></button>
-          </div>
-          <ol id="slime-home-releases" class="game-releases" role="list" hidden></ol>
-        </li>
-        <li class="game-card">
-          <div class="game-card-heading">
-            <span class="game-thumb" aria-hidden="true"></span>
-            <a href="#save-our-planet">Save Our Planet</a>
-          </div>
-        </li>
-        <li class="game-card">
-          <div class="game-card-heading">
-            <span class="game-thumb" aria-hidden="true"></span>
-            <a href="#ride-together">Ride together</a>
-          </div>
-        </li>
-        <li class="game-card">
-          <div class="game-card-heading">
-            <span class="game-thumb" aria-hidden="true"></span>
-            <a href="#summer-world">Summer World</a>
-          </div>
-        </li>
-      </ul>
-    </section>
-    <section id="contact"><h2>Contact Alisha</h2><p>Contact details will be added here.</p></section>
-  </div>
-</main>
+<main class="view" id="about-page" hidden><a class="back" href="#home">Back to Alisha’s Home</a><h1 tabindex="-1">About Alisha</h1><article class="media-row" id="resume" tabindex="-1"><div class="media-placeholder">Resume</div><div><h2>Resume</h2><p>Details coming soon.</p></div></article>
+<article class="media-row" id="english" tabindex="-1"><div class="media-placeholder">Certificate</div><div><h2>English Certification</h2><p>Details coming soon.</p></div></article>
+<article class="media-row" id="math" tabindex="-1"><div class="media-placeholder">Award</div><div><h2>Math Awards</h2><p>Details coming soon.</p></div></article>
+<article class="media-row" id="drawing-awards" tabindex="-1"><div class="media-placeholder">Award</div><div><h2>Drawing Awards</h2><p>Details coming soon.</p></div></article>
+<article class="media-row" id="coding-awards" tabindex="-1"><div class="media-placeholder">Award</div><div><h2>Coding &amp; Game Design Awards</h2><p>Details coming soon.</p></div></article></main>
+<main class="view" id="art-page" hidden><a class="back" href="#home">Back to Alisha’s Home</a><h1 tabindex="-1">Alisha’s Art Portfolio</h1><article class="media-row" id="drawing-1" tabindex="-1"><div class="media-placeholder">Artwork</div><div><h2>Drawing #1</h2><p>Details coming soon.</p></div></article>
+<article class="media-row" id="drawing-2" tabindex="-1"><div class="media-placeholder">Artwork</div><div><h2>Drawing #2</h2><p>Details coming soon.</p></div></article>
+<article class="media-row" id="drawing-3" tabindex="-1"><div class="media-placeholder">Artwork</div><div><h2>Drawing #3</h2><p>Details coming soon.</p></div></article>
+<article class="media-row" id="drawing-4" tabindex="-1"><div class="media-placeholder">Artwork</div><div><h2>Drawing #4</h2><p>Details coming soon.</p></div></article></main>
+<main class="view" id="arcade-page" hidden><a class="back" href="#home">Back to Alisha’s Home</a><h1 tabindex="-1">Alisha’s Arcade</h1><ul class="entries" role="list"><li><a class="thumb-link" href="#slime-slayer"><span class="thumb" aria-hidden="true"></span><span>Slime Slayer</span></a></li>
+<li><a class="thumb-link" href="#recover-earth"><span class="thumb" aria-hidden="true"></span><span>Recover Earth</span></a></li>
+<li><a class="thumb-link" href="#ride-together"><span class="thumb" aria-hidden="true"></span><span>Ride together</span></a></li>
+<li><a class="thumb-link" href="#summer-world"><span class="thumb" aria-hidden="true"></span><span>Summer World</span></a></li></ul></main>
+<main class="view" id="contact-page" hidden><a class="back" href="#home">Back to Alisha’s Home</a><h1 tabindex="-1">Contact Alisha</h1><section class="contact-section" id="contact-email" tabindex="-1"><h2>Email</h2><p>Contact email coming soon.</p></section>
+<section class="contact-section" id="recruitment" tabindex="-1"><h2>Team Recruitment</h2><p>Competition team openings will be posted here.</p></section>
+<section class="contact-section" id="private-message" tabindex="-1"><h2>Private Messages</h2><p>Private messages are currently unavailable.</p></section></main>
+<main class="view" id="slime-slayer" hidden><a class="back" href="#arcade-page">Back to My Arcade</a><h1 tabindex="-1">Slime Slayer</h1><div id="slime-releases"><article class="media-row" id="slime-release-0" tabindex="-1"><div class="media-placeholder">Screenshot</div><div><h2>Slime Slayer 1.0</h2><p>Details coming soon.</p></div></article>
+<article class="media-row" id="slime-release-1" tabindex="-1"><div class="media-placeholder">Screenshot</div><div><h2>Slime Slayer 1.1</h2><p>Details coming soon.</p></div></article>
+<article class="media-row" id="slime-release-2" tabindex="-1"><div class="media-placeholder">Screenshot</div><div><h2>Slime Slayer 1.2</h2><p>Details coming soon.</p></div></article></div></main>
+<main class="view" id="recover-earth" hidden><a class="back" href="#arcade-page">Back to My Arcade</a><h1 tabindex="-1">Recover Earth</h1><article class="media-row" id="recover-earth-preview" tabindex="-1"><div class="media-placeholder">Screenshot</div><div><h2>Recover Earth</h2><p>Details coming soon.</p></div></article></main>
+<main class="view" id="ride-together" hidden><a class="back" href="#arcade-page">Back to My Arcade</a><h1 tabindex="-1">Ride together</h1><article class="media-row" id="ride-together-preview" tabindex="-1"><div class="media-placeholder">Screenshot</div><div><h2>Ride together</h2><p>Details coming soon.</p></div></article></main>
+<main class="view" id="summer-world" hidden><a class="back" href="#arcade-page">Back to My Arcade</a><h1 tabindex="-1">Summer World</h1><article class="media-row" id="summer-world-preview" tabindex="-1"><div class="media-placeholder">Screenshot</div><div><h2>Summer World</h2><p>Details coming soon.</p></div></article></main>
 <script>
-const toggle = document.querySelector('.game-toggle');
-const homeReleases = document.getElementById('slime-home-releases');
-const seriesReleases = document.getElementById('slime-releases');
-for (const release of seriesReleases.children) {
-  homeReleases.append(release.cloneNode(true));
+const views = [...document.querySelectorAll('main')];
+const home = document.getElementById('home');
+const preview = document.getElementById('home-releases');
+const toggle = document.querySelector('.release-toggle');
+for (const release of document.getElementById('slime-releases').children) {
+  const copy = release.cloneNode(true);
+  copy.removeAttribute('id');
+  preview.append(copy);
 }
 toggle.addEventListener('click', () => {
-  const expanded = homeReleases.hidden;
-  homeReleases.hidden = !expanded;
+  const expanded = preview.hidden;
+  preview.hidden = !expanded;
   toggle.setAttribute('aria-expanded', String(expanded));
+  toggle.textContent = expanded ? '▾' : '▸';
 });
+function showView() {
+  const target = document.getElementById(location.hash.slice(1));
+  const view = target?.closest('main') ?? home;
+  for (const candidate of views) candidate.hidden = candidate !== view;
+  const heading = view.querySelector('h1');
+  document.title = view === home ? "Alisha's Home" : heading.textContent + " | Alisha's Home";
+  if (target && target !== view) {
+    target.scrollIntoView();
+    if (target.hasAttribute('tabindex')) target.focus({ preventScroll: true });
+  } else {
+    window.scrollTo(0, 0);
+    if (target && view !== home) heading.focus({ preventScroll: true });
+  }
+}
+if (location.hash === '#save-our-planet') history.replaceState(null, '', '#recover-earth');
+window.addEventListener('hashchange', showView);
+showView();
 </script>
 </body>
 </html>
