@@ -33,9 +33,9 @@ a:hover, a:focus-visible { color: #f8accc; }
 nav { display: flex; flex-wrap: wrap; gap: .6rem 1.3rem; margin-bottom: 2rem; }
 .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); align-items: start; gap: 1rem; }
 .panel { position: relative; min-height: 5rem; padding: 1rem; border: 1px solid #79688f; border-top: 4px solid #c6a7ff; border-radius: 1rem; background: #211a35; }
-.panel:nth-child(1) { border-top-color: #f8accc; }
-.panel:nth-child(3) { border-top-color: #82dfce; }
-.panel:nth-child(4) { border-top-color: #ffc993; }
+.panel#about { border-top-color: #f8accc; }
+.panel#arcade { border-top-color: #82dfce; }
+.panel#contact { border-top-color: #ffc993; }
 .panel > h2 { position: absolute; top: 1.05rem; left: 2.55rem; right: .65rem; font-size: clamp(1.4rem, 2.5vw, 1.7rem); }
 .panel summary { width: 1.3rem; height: 3.8rem; cursor: pointer; }
 .panel-content { padding-top: .25rem; }
@@ -50,29 +50,30 @@ nav { display: flex; flex-wrap: wrap; gap: .6rem 1.3rem; margin-bottom: 2rem; }
 .media-placeholder { display: grid; place-items: center; aspect-ratio: 16 / 10; min-height: 2rem; border: 1px dashed #a590bb; border-radius: .65rem; background: #211a35; color: #e4d9ee; font-size: .85rem; text-align: center; overflow-wrap: anywhere; }
 .contact-section { padding: 1.2rem 0; border-top: 1px solid #79688f; }
 .about-intro { grid-column: 1 / -1; margin-bottom: 1.5rem; padding: clamp(1rem, 4vw, 1.75rem); border: 1px solid #79688f; border-radius: .85rem; background: #211a35; }
+.thumb > svg { display: block; width: 100%; height: 100%; }
 </style>
 </head>
 <body>
 <main id="home">
 <h1 tabindex="-1">Alisha's <span>Home</span></h1>
-<nav aria-label="Sections"><a href="#about">About me</a><a href="#art">My Art Portfolio</a><a href="#arcade">My Arcade</a><a href="#contact">Contact me</a></nav>
+<nav aria-label="Sections"><a href="#about">About me</a><a href="#arcade">My Arcade</a><a href="#art">My Art Portfolio</a><a href="#contact">Contact me</a></nav>
 <div class="panels">
-<section class="panel" id="about"><details open><summary aria-label="Show or hide About Alisha"></summary><div class="panel-content"><ul class="entries" role="list"><li><a class="thumb-link" href="#english"><span class="thumb" aria-hidden="true"></span><span>English Certification</span></a></li>
-<li><a class="thumb-link" href="#math"><span class="thumb" aria-hidden="true"></span><span>Math Awards</span></a></li>
-<li><a class="thumb-link" href="#drawing-awards"><span class="thumb" aria-hidden="true"></span><span>Drawing Awards</span></a></li>
-<li><a class="thumb-link" href="#coding-awards"><span class="thumb" aria-hidden="true"></span><span>Coding &amp; Game Design Awards</span></a></li></ul></div></details><h2><a href="#about-page">About Alisha</a></h2></section>
-<section class="panel" id="art"><details open><summary aria-label="Show or hide Alisha’s Art Portfolio"></summary><div class="panel-content"><ul class="entries" role="list"><li><a class="thumb-link" href="#drawing-1"><span class="thumb" aria-hidden="true"></span><span>Drawing #1</span></a></li>
-<li><a class="thumb-link" href="#drawing-2"><span class="thumb" aria-hidden="true"></span><span>Drawing #2</span></a></li>
-<li><a class="thumb-link" href="#drawing-3"><span class="thumb" aria-hidden="true"></span><span>Drawing #3</span></a></li>
-<li><a class="thumb-link" href="#drawing-4"><span class="thumb" aria-hidden="true"></span><span>Drawing #4</span></a></li></ul></div></details><h2><a href="#art-page">Alisha’s Art Portfolio</a></h2></section>
+<section class="panel" id="about"><details open><summary aria-label="Show or hide About Alisha"></summary><div class="panel-content"><ul class="entries" role="list"><li><a class="thumb-link" href="#english"><span class="thumb" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#ffd0e4" font-family="system-ui,sans-serif" font-weight="800"><text x="2.4" y="23" font-size="20">A</text><text x="16.1" y="21.5" font-size="9">BC</text></g></svg></span><span>English Certification</span></a></li>
+<li><a class="thumb-link" href="#math"><span class="thumb" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g fill="#cfe6ff" font-family="system-ui,sans-serif" font-weight="800"><text x="3.8" y="23" font-size="21">1</text><text x="16.2" y="21.5" font-size="10">23</text></g></svg></span><span>Math Awards</span></a></li>
+<li><a class="thumb-link" href="#drawing-awards"><span class="thumb" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 19 24 7a2 2 0 0 1 3 3L16 22M14 20c-2-1-4-.5-5.5 1.3C7 23 7.5 25 5 26c4.5 1.8 8.5.3 9.8-2.3.6-1.3.3-2.7-.8-3.7Z" stroke="#ffcf9d"/></svg></span><span>Drawing Awards</span></a></li>
+<li><a class="thumb-link" href="#coding-awards"><span class="thumb" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g stroke="#a4efdc"><rect x="4.5" y="6.5" width="23" height="16" rx="2"/><path d="m13 12-3 2.5 3 2.5m6-5 3 2.5-3 2.5M16 23v3m-5 0h10"/></g></svg></span><span>Coding &amp; Game Design Awards</span></a></li></ul></div></details><h2><a href="#about-page">About Alisha</a></h2></section>
 <section class="panel" id="arcade"><details open><summary aria-label="Show or hide Alisha’s Arcade"></summary><div class="panel-content"><ul class="entries" role="list"><li><a class="thumb-link" href="#slime-slayer"><span class="thumb" aria-hidden="true"></span><span>Slime Slayer</span></a></li>
 <li><a class="thumb-link" href="#recover-earth"><span class="thumb" aria-hidden="true"></span><span>Recover Earth</span></a></li>
 <li><a class="thumb-link" href="#ride-together"><span class="thumb" aria-hidden="true"></span><span>Ride together</span></a></li>
 <li><a class="thumb-link" href="#summer-world"><span class="thumb" aria-hidden="true"></span><span>Summer World</span></a></li></ul></div></details><h2><a href="#arcade-page">Alisha’s Arcade</a></h2></section>
-<section class="panel" id="contact"><details open><summary aria-label="Show or hide Contact Alisha"></summary><div class="panel-content"><ul class="entries" role="list"><li><a class="thumb-link" href="#contact-email"><span class="thumb" aria-hidden="true"></span><span>Email</span></a></li>
-<li><a class="thumb-link" href="#recruitment"><span class="thumb" aria-hidden="true"></span><span>Team Recruitment</span></a></li>
+<section class="panel" id="art"><details open><summary aria-label="Show or hide Alisha’s Art Portfolio"></summary><div class="panel-content"><ul class="entries" role="list"><li><a class="thumb-link" href="#drawing-1"><span class="thumb" aria-hidden="true"></span><span>Drawing #1</span></a></li>
+<li><a class="thumb-link" href="#drawing-2"><span class="thumb" aria-hidden="true"></span><span>Drawing #2</span></a></li>
+<li><a class="thumb-link" href="#drawing-3"><span class="thumb" aria-hidden="true"></span><span>Drawing #3</span></a></li>
+</ul></div></details><h2><a href="#art-page">Alisha’s Art Portfolio</a></h2></section>
+<section class="panel" id="contact"><details open><summary aria-label="Show or hide Contact Alisha"></summary><div class="panel-content"><ul class="entries" role="list"><li><a class="thumb-link" href="#contact-email"><span class="thumb" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g stroke="#fff"><rect x="5" y="8" width="22" height="16" rx="2"/><path d="m6 10 10 7 10-7"/></g></svg></span><span>Email</span></a></li>
+<li><a class="thumb-link" href="#recruitment"><span class="thumb" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g stroke="#fff"><circle cx="10.5" cy="10" r="3.2"/><circle cx="21.5" cy="10" r="3.2"/><path d="M4.6 24v-2.8a5.9 5.9 0 0 1 11.8 0V24m1.6-7.6a5.9 5.9 0 0 1 9.4 4.8V24"/></g></svg></span><span>Team Recruitment</span></a></li>
 <li><a class="thumb-link" href="#private-message"><span class="thumb" aria-hidden="true"></span><span>Private Messages</span></a></li>
-<li aria-hidden="true"><span class="thumb" style="display: block"></span></li></ul></div></details><h2><a href="#contact-page">Contact Alisha</a></h2></section>
+</ul></div></details><h2><a href="#contact-page">Contact Alisha</a></h2></section>
 </div>
 </main>
 <main class="view" id="about-page" hidden><a class="back" href="#home">Back to Alisha’s Home</a><h1 tabindex="-1">About Alisha</h1><section class="about-intro" aria-labelledby="about-intro-title"><h2 id="about-intro-title">Introduction</h2><p>Introduction coming soon.</p></section>
@@ -83,7 +84,7 @@ nav { display: flex; flex-wrap: wrap; gap: .6rem 1.3rem; margin-bottom: 2rem; }
 <main class="view" id="art-page" hidden><a class="back" href="#home">Back to Alisha’s Home</a><h1 tabindex="-1">Alisha’s Art Portfolio</h1><article class="media-row" id="drawing-1" tabindex="-1"><div class="media-placeholder">Artwork</div><div><h2>Drawing #1</h2><p>Details coming soon.</p></div></article>
 <article class="media-row" id="drawing-2" tabindex="-1"><div class="media-placeholder">Artwork</div><div><h2>Drawing #2</h2><p>Details coming soon.</p></div></article>
 <article class="media-row" id="drawing-3" tabindex="-1"><div class="media-placeholder">Artwork</div><div><h2>Drawing #3</h2><p>Details coming soon.</p></div></article>
-<article class="media-row" id="drawing-4" tabindex="-1"><div class="media-placeholder">Artwork</div><div><h2>Drawing #4</h2><p>Details coming soon.</p></div></article></main>
+</main>
 <main class="view" id="arcade-page" hidden><a class="back" href="#home">Back to Alisha’s Home</a><h1 tabindex="-1">Alisha’s Arcade</h1><ul class="entries" role="list"><li><a class="thumb-link" href="#slime-slayer"><span class="thumb" aria-hidden="true"></span><span>Slime Slayer</span></a></li>
 <li><a class="thumb-link" href="#recover-earth"><span class="thumb" aria-hidden="true"></span><span>Recover Earth</span></a></li>
 <li><a class="thumb-link" href="#ride-together"><span class="thumb" aria-hidden="true"></span><span>Ride together</span></a></li>
