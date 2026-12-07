@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Slime Slayer | Alisha’s Home</title>
 <link rel="stylesheet" href="/assets/site.css">
+<style>
+#slime-slayer .release-controls { font-size: .875rem; line-height: 1.5; text-align: center; }
+#slime-slayer .release-description p + p { margin-top: .7rem; }
+</style>
 </head>
 <body>
 <main class="view" id="slime-slayer"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/games/">My Game Portfolio</a><span aria-hidden="true">›</span><span aria-current="page">Slime Slayer</span></nav><h1 tabindex="-1">Slime Slayer</h1><section class="release-feature" aria-labelledby="slime-latest-title">
@@ -13,13 +17,13 @@
     <div class="release-preview">
       <a class="certificate-image" href="/games/slime-slayer/1.2/play/" aria-label="Play Slime Slayer 1.2"><img src="/games/slime-slayer/1.2/screenshot.webp" width="1152" height="648" loading="lazy" alt="The knight and a tree monster fire projectiles toward each other."></a>
       <a class="release-primary" href="/games/slime-slayer/1.2/play/">Play Slime Slayer 1.2</a>
+      <p class="release-controls">Arrow keys to move, Space to jump, A to swing the sword, and Y to fire.</p>
     </div>
     <div>
       <h3>Slime Slayer 1.2</h3>
-      <p>Arrow keys to move, Space to jump, A to swing the sword, and Y to fire.</p><div class="release-description">
-      <p>I wanted the knight to have more choices in a fight. In version 1.1, I had to get close to hit a slime with the sword. For version 1.2, I added a tree monster that could attack from a distance. I kept the sword and gave the knight a ranged weapon too, so players could decide when to fire back and when to move in close.</p>
-      <p>I used what I learned from GDQuest about building a projectile as its own scene and spawning it when a character shoots. I adapted that idea for both the knight and the tree monster. The knight fires when I press Y. The tree monster detects when the knight comes within range, starts a timer, and aims its shots at him.</p>
-      <p>Using the same idea for two different characters helped me see which parts of the code I could reuse and which parts depended on how I wanted each character to behave. Now I have to watch the tree monster’s shots and decide whether to keep my distance or go in with the sword.</p>
+      <div class="release-description">
+      <p>In version 1.2, the knight gains a ranged weapon and faces tree monsters that shoot back. Players can mix sword attacks, dodging and shooting as they explore the map.</p>
+      <p>I added checkpoints for respawning, dust trails while running, and particle effects for sword swings and saving. Building on GDQuest lessons, I reused projectile scenes for the knight and enemies, learning how combat, visual feedback and level design work together.</p>
       </div>
     </div>
   </article>
@@ -30,8 +34,9 @@
     <div class="release-preview">
       <a class="certificate-image" href="/games/slime-slayer/1.1/play/" aria-label="Play Slime Slayer 1.1"><img src="/games/slime-slayer/1.1/screenshot.webp" width="1152" height="648" loading="lazy" alt="The knight swings his sword at a slime."></a>
       <a class="release-primary" href="/games/slime-slayer/1.1/play/">Play Slime Slayer 1.1</a>
+      <p class="release-controls">Arrow keys to move, Space to jump, and A to attack.</p>
     </div>
-    <div><h3>Slime Slayer 1.1</h3><p>Arrow keys to move, Space to jump, and A to attack.</p><div class="release-description">
+    <div><h3>Slime Slayer 1.1</h3><div class="release-description">
       <p>I redesigned the map and gave the knight a sword attack. I used GDScript to activate the sword’s hitbox during the swing and turn it off when the attack animation finished. I also added a death animation for the slimes so players could see when a hit defeated one.</p>
       <p>One challenge was that if I moved forward right after defeating a slime, touching it while its death animation was still playing could kill the knight. I fixed this by marking the slime as defeated as soon as the hit landed and making the collision code check that state before hurting the player. The animation could finish while the knight moved past safely.</p>
       <p>I represented my school at Shanghai Maker Faire, where I showed this version of Slime Slayer.</p>
@@ -41,12 +46,13 @@
     <div class="release-preview">
       <a class="certificate-image" href="/games/slime-slayer/1.0/play/" aria-label="Play Slime Slayer 1.0"><img src="/games/slime-slayer/1.0/screenshot.webp" width="1152" height="648" loading="lazy" alt="The knight finds gold coins in a pool between stone platforms."></a>
       <a class="release-primary" href="/games/slime-slayer/1.0/play/">Play Slime Slayer 1.0</a>
+      <p class="release-controls">Arrow keys to move, and Space to jump</p>
     </div>
     <div><h3>Slime Slayer 1.0</h3><div class="release-description">
       <p>I made Slime Slayer 1.0 as my first game project while following Brackeys’ Godot tutorial on YouTube.</p>
       <p>I programmed the knight to move left and right, jump, fall under gravity, and land on platforms. I used raycasts to make slimes patrol back and forth and turn around when they detect an obstacle. When the knight picks up a coin, it plays a sound, disappears, and updates the on-screen total. I also used collisions and timers to trigger the knight’s defeat animation and restart the level.</p>
       <p>Making this game taught me how Godot scenes, signals, and small GDScript scripts work together. I learned how details like a jump, a sound, or a moving enemy can change how a level feels. It also made me want to design my own games, so players can explore the worlds and stories I imagine.</p>
-      <p>Use the left and right arrow keys to move and Space to jump.</p></div></div>
+      </div></div>
   </article>
 </section></main>
 </body>
