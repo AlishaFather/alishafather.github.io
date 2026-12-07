@@ -40,6 +40,8 @@ a:hover, a:focus-visible { color: #f8accc; }
 .back { display: inline-block; margin-bottom: 1.5rem; }
 .media-row { display: grid; grid-template-columns: minmax(4rem, 42%) minmax(0, 1fr); gap: clamp(.8rem, 4vw, 2rem); align-items: start; padding: 1.3rem 0; border-top: 1px solid #79688f; scroll-margin-top: 1rem; }
 .media-placeholder { display: grid; place-items: center; aspect-ratio: 16 / 10; min-height: 2rem; border: 1px dashed #a590bb; border-radius: .65rem; background: #211a35; color: #e4d9ee; font-size: .85rem; text-align: center; overflow-wrap: anywhere; }
+.about-intro h2 { font-size: clamp(1.65rem, 4vw, 2.6rem); font-weight: 800; margin-bottom: .9rem; }
+.about-intro p + p { margin-top: 1rem; }
 .contact-section { padding: 1.2rem 0; border-top: 1px solid #79688f; }
 .about-intro { grid-column: 1 / -1; margin-bottom: 1.5rem; padding: clamp(1rem, 4vw, 1.75rem); border: 1px solid #79688f; border-radius: .85rem; background: #211a35; }
 .thumb > svg { display: block; width: 100%; height: 100%; }
