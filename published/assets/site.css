@@ -33,7 +33,8 @@ a:hover, a:focus-visible { color: #f8accc; }
 .panel-content { padding-top: .25rem; }
 .entries { list-style: none; display: grid; gap: .5rem; padding: 0; margin: 0; }
 .entries li { position: relative; background: #302647; border-radius: .5rem; padding: .55rem .65rem; }
-.entries a { display: block; font-weight: 600; }
+.entries a { display: block; }
+.entries a, .entries .thumb-link { font-weight: 600; }
 .entries .thumb-link { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: center; gap: .55rem; text-decoration: none; }
 .thumb { width: 2rem; height: 2rem; border: 1px dashed #a590bb; border-radius: .35rem; background: #211a35; }
 .thumb-screenshot { display: grid; place-items: center; overflow: hidden; }
